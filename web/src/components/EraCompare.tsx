@@ -40,7 +40,7 @@ export const EraCompare: React.FC<EraCompareProps> = ({
   const right = seasons[rightIdx] ?? seasons[seasons.length - 1]
   if (!left || !right) return null
 
-  const getEraColor = (eraId: string) => eras.find((e) => e.id === eraId)?.color ?? '#f59e0b'
+  const getEraColor = (eraId: string) => eras.find((e) => e.id === eraId)?.color ?? '#b58a43'
   const fmtSigned = (v: number) =>
     unit === 'in' ? `${v >= 0 ? '+' : ''}${v.toFixed(1)}"` : `${v >= 0 ? '+' : ''}${(v * 2.54).toFixed(1)} cm`
   const deltaIn = right.mean_in - left.mean_in
@@ -55,33 +55,33 @@ export const EraCompare: React.FC<EraCompareProps> = ({
 
     if (licensedPreviews.length === 0) {
       return (
-        <div className="flex h-full flex-col justify-between rounded-lg border border-slate-800/90 bg-[#141a26] p-3.5 text-xs">
+        <div className="flex h-full flex-col justify-between rounded-lg border border-line/90 bg-surface p-3.5 text-xs">
           <div>
-            <div className="font-mono-num text-[10px] uppercase tracking-wider text-slate-400">
+            <div className="font-mono-num text-[10px] uppercase tracking-wider text-muted">
               Measured Offline · Open-License Policy
             </div>
-            <p className="mt-1.5 leading-relaxed text-slate-300">
-              All <strong className="text-white">{seasonObj.n_players} shorts</strong>
+            <p className="mt-1.5 leading-relaxed text-ink">
+              All <strong className="text-ink">{seasonObj.n_players} shorts</strong>
               {seasonObj.sock ? (
                 <>
                   {' '}
-                  and <strong className="text-cyan-300">{seasonObj.sock.n_obs} sock</strong>
+                  and <strong className="text-ocean">{seasonObj.sock.n_obs} sock</strong>
                 </>
               ) : null}{' '}
-              measurements for <strong className="text-amber-300">{seasonObj.season}</strong> are included in every
+              measurements for <strong className="text-brass">{seasonObj.season}</strong> are included in every
               chart and average, while unlicensed editorial photos are omitted from display.
             </p>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-800 pt-2.5 font-mono-num text-[11px]">
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-2.5 font-mono-num text-[11px]">
             <div>
-              <div className="text-[9.5px] uppercase text-slate-500">Shorts IQR</div>
-              <div className="font-semibold text-amber-300">
+              <div className="text-[9.5px] uppercase text-muted">Shorts IQR</div>
+              <div className="font-semibold text-brass">
                 {fmtLen(seasonObj.q25_in)}–{fmtLen(seasonObj.q75_in)}
               </div>
             </div>
             <div>
-              <div className="text-[9.5px] uppercase text-slate-500">Roster Sample</div>
-              <div className="font-semibold text-sky-300">
+              <div className="text-[9.5px] uppercase text-muted">Roster Sample</div>
+              <div className="font-semibold text-ocean">
                 {seasonObj.n_unique_players}
                 {seasonObj.roster_total_players ? `/${seasonObj.roster_total_players}` : ''} players
               </div>
@@ -99,7 +99,7 @@ export const EraCompare: React.FC<EraCompareProps> = ({
           const badge = formatLicenseBadge(p.license)
           const title = [p.artist, p.license, sourcePlatformName(p.source_url)].filter(Boolean).join(' · ')
           return (
-            <div key={p.id} className="overflow-hidden rounded-lg border border-slate-800 bg-[#151b26]">
+            <div key={p.id} className="overflow-hidden rounded-lg border border-line bg-surface">
               <div className="relative">
                 <img
                   src={src}
@@ -118,20 +118,20 @@ export const EraCompare: React.FC<EraCompareProps> = ({
                     target="_blank"
                     rel="noreferrer"
                     title={title}
-                    className="absolute bottom-1 right-1 inline-flex items-center gap-0.5 rounded bg-[#0b0e14]/85 px-1.5 py-0.5 font-mono-num text-[8.5px] text-emerald-300 hover:text-emerald-200"
+                    className="absolute bottom-1 right-1 inline-flex items-center gap-0.5 rounded bg-surface/85 px-1.5 py-0.5 font-mono-num text-[8.5px] text-stone hover:text-stone"
                   >
                     {badge}
                     <ExternalLink className="h-2 w-2" />
                   </a>
                 ) : (
-                  <span className="absolute bottom-1 right-1 rounded bg-[#0b0e14]/85 px-1.5 py-0.5 font-mono-num text-[8.5px] text-emerald-300">
+                  <span className="absolute bottom-1 right-1 rounded bg-surface/85 px-1.5 py-0.5 font-mono-num text-[8.5px] text-stone">
                     {badge}
                   </span>
                 )}
               </div>
               <div className="p-1.5 text-[11px]">
-                <div className="truncate font-semibold text-slate-100">{p.player_name}</div>
-                <div className="font-mono-num text-amber-300">
+                <div className="truncate font-semibold text-ink">{p.player_name}</div>
+                <div className="font-mono-num text-brass">
                   {p.height_display} · {unit === 'in' ? `${p.outseam_in.toFixed(1)}"` : `${p.outseam_cm.toFixed(1)}cm`}
                 </div>
               </div>
@@ -150,14 +150,14 @@ export const EraCompare: React.FC<EraCompareProps> = ({
   }
 
   return (
-    <section className="rounded-2xl border border-slate-800/90 bg-[#131822] p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+    <section className="rounded-lg border border-line/90 bg-paper p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
-          <div className="flex items-center gap-2 text-amber-400 text-xs font-mono-num uppercase tracking-widest">
+          <div className="flex items-center gap-2 text-brass text-xs font-mono-num uppercase tracking-widest">
             <Columns2 className="h-4 w-4" />
             Head-to-Head Era Comparison
           </div>
-          <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-wide text-white">
+          <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
             Compare Any Two NBA Seasons Side-by-Side
           </h2>
         </div>
@@ -168,7 +168,7 @@ export const EraCompare: React.FC<EraCompareProps> = ({
               key={p.label}
               type="button"
               onClick={() => applyPreset(p.y1, p.y2)}
-              className="rounded-lg border border-slate-700/80 bg-[#1a202d] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200"
+              className="rounded-lg border border-line/80 bg-surface px-2.5 py-1.5 text-[11px] font-medium text-ink transition hover:border-brass/60 hover:text-brass"
             >
               {p.label}
             </button>
@@ -178,12 +178,12 @@ export const EraCompare: React.FC<EraCompareProps> = ({
 
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto_1fr] items-center">
         {/* Left Season Panel */}
-        <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-4">
-          <div className="flex items-center justify-between gap-3">
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <select
               value={leftIdx}
               onChange={(e) => onChangeLeft(Number(e.target.value))}
-              className="rounded-lg border border-slate-700 bg-[#171d29] px-3 py-1.5 font-mono-num text-sm font-semibold text-white focus:border-amber-400 focus:outline-none"
+              className="max-w-full rounded-lg border border-line bg-paper px-3 py-1.5 font-mono-num text-sm font-semibold text-ink focus:border-brass focus:outline-none"
             >
               {seasons.map((s, idx) => (
                 <option key={s.season} value={idx}>
@@ -192,11 +192,11 @@ export const EraCompare: React.FC<EraCompareProps> = ({
               ))}
             </select>
             <div className="text-right font-mono-num">
-              <div className="text-base font-bold text-amber-300">
+              <div className="text-base font-bold text-brass">
                 Shorts {unit === 'in' ? `${left.mean_in.toFixed(1)}"` : `${left.mean_cm.toFixed(1)} cm`}
               </div>
               {left.sock && (
-                <div className="text-xs font-semibold text-cyan-300">
+                <div className="text-xs font-semibold text-ocean">
                   Socks {unit === 'in' ? `${left.sock.mean_in.toFixed(1)}"` : `${left.sock.mean_cm.toFixed(1)} cm`} ({left.sock.mean_pct_shin.toFixed(0)}% shin)
                 </div>
               )}
@@ -223,33 +223,33 @@ export const EraCompare: React.FC<EraCompareProps> = ({
         </div>
 
         {/* Center Dual Shift Callout */}
-        <div className="flex flex-col items-center justify-center rounded-xl border border-slate-700/80 bg-[#101723] px-5 py-4 text-center space-y-2">
-          <span className="font-mono-num text-[10.5px] uppercase tracking-widest text-slate-400">Era Shift</span>
+        <div className="flex flex-col items-center justify-center rounded-lg border border-line/80 bg-surface px-5 py-4 text-center space-y-2">
+          <span className="font-mono-num text-[10.5px] uppercase tracking-widest text-muted">Era Shift</span>
           <div>
-            <div className="font-mono-num text-[10px] uppercase text-amber-300/80">Shorts</div>
-            <div className="font-mono-num text-2xl font-bold text-amber-300">{fmtSigned(deltaIn)}</div>
+            <div className="font-mono-num text-[10px] uppercase text-brass/80">Shorts</div>
+            <div className="font-mono-num text-2xl font-bold text-brass">{fmtSigned(deltaIn)}</div>
           </div>
           {left.sock && right.sock && (
-            <div className="border-t border-slate-800 pt-2 w-full">
-              <div className="font-mono-num text-[10px] uppercase text-cyan-300/80">Socks</div>
-              <div className="font-mono-num text-xl font-bold text-cyan-300">{fmtSigned(sockDeltaIn)}</div>
+            <div className="border-t border-line pt-2 w-full">
+              <div className="font-mono-num text-[10px] uppercase text-ocean/80">Socks</div>
+              <div className="font-mono-num text-xl font-bold text-ocean">{fmtSigned(sockDeltaIn)}</div>
             </div>
           )}
-          <div className="pt-1 flex items-center gap-1 text-xs text-slate-300">
+          <div className="pt-1 flex items-center gap-1 text-xs text-ink">
             <span>{left.start_year}</span>
-            <ArrowRight className="h-3.5 w-3.5 text-amber-400" />
+            <ArrowRight className="h-3.5 w-3.5 text-brass" />
             <span>{right.start_year}</span>
           </div>
-          <div className="text-[11px] text-slate-400">{Math.abs(right.start_year - left.start_year)} seasons apart</div>
+          <div className="text-[11px] text-muted">{Math.abs(right.start_year - left.start_year)} seasons apart</div>
         </div>
 
         {/* Right Season Panel */}
-        <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-4">
-          <div className="flex items-center justify-between gap-3">
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <select
               value={rightIdx}
               onChange={(e) => onChangeRight(Number(e.target.value))}
-              className="rounded-lg border border-slate-700 bg-[#171d29] px-3 py-1.5 font-mono-num text-sm font-semibold text-white focus:border-amber-400 focus:outline-none"
+              className="max-w-full rounded-lg border border-line bg-paper px-3 py-1.5 font-mono-num text-sm font-semibold text-ink focus:border-brass focus:outline-none"
             >
               {seasons.map((s, idx) => (
                 <option key={s.season} value={idx}>
@@ -258,11 +258,11 @@ export const EraCompare: React.FC<EraCompareProps> = ({
               ))}
             </select>
             <div className="text-right font-mono-num">
-              <div className="text-base font-bold text-amber-300">
+              <div className="text-base font-bold text-brass">
                 Shorts {unit === 'in' ? `${right.mean_in.toFixed(1)}"` : `${right.mean_cm.toFixed(1)} cm`}
               </div>
               {right.sock && (
-                <div className="text-xs font-semibold text-cyan-300">
+                <div className="text-xs font-semibold text-ocean">
                   Socks {unit === 'in' ? `${right.sock.mean_in.toFixed(1)}"` : `${right.sock.mean_cm.toFixed(1)} cm`} ({right.sock.mean_pct_shin.toFixed(0)}% shin)
                 </div>
               )}

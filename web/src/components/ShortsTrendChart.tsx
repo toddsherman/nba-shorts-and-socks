@@ -26,9 +26,9 @@ interface ShortsTrendChartProps {
 }
 
 const POSE_CODE_TO_STR = ['standing_upright', 'walking_jogging', 'dribbling_crouching', 'jumping_shooting'] as const
-const POSE_COLORS = ['#38bdf8', '#34d399', '#f59e0b', '#a78bfa']
+const POSE_COLORS = ['#87b7cd', '#ded7c8', '#d9ad65', '#c6a996']
 const POS_CODE_TO_STR = ['PG', 'SG', 'SF', 'PF', 'C'] as const
-const POS_COLORS = ['#38bdf8', '#34d399', '#fbbf24', '#fb923c', '#f43f5e']
+const POS_COLORS = ['#87b7cd', '#ded7c8', '#dfb975', '#daa884', '#d5735e']
 
 function hashJitter(seed: number): number {
   let x = (seed ^ 0x9e3779b9) >>> 0
@@ -211,7 +211,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
 
           // Individual Shorts observations (left axis, amber)
           if (s.dots && s.dots.length) {
-            ctx.fillStyle = isSelected ? '#fbbf24' : '#f59e0b'
+            ctx.fillStyle = isSelected ? '#dfb975' : '#d9ad65'
             ctx.globalAlpha = isSelected ? 0.90 : 0.24
             for (let i = 0; i < s.dots.length; i++) {
               const d = s.dots[i]
@@ -227,7 +227,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
 
           // Individual Sock observations (right axis, cyan)
           if (s.sock_dots && s.sock_dots.length) {
-            ctx.fillStyle = isSelected ? '#67e8f9' : '#22d3ee'
+            ctx.fillStyle = isSelected ? '#b3ccdb' : '#87b7cd'
             ctx.globalAlpha = isSelected ? 0.90 : 0.26
             for (let i = 0; i < s.sock_dots.length; i++) {
               const d = s.sock_dots[i]
@@ -271,11 +271,11 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
         const cx = xScale(s.start_year + hashJitter(sIdx * 10007 + i * 31))
         const cy = yScale(rawVal)
 
-        let color = isSelected ? (studyMode === 'socks' ? '#22d3ee' : '#fbbf24') : '#94a3b8'
+        let color = isSelected ? (studyMode === 'socks' ? '#87b7cd' : '#dfb975') : '#8d887e'
         if (colorMode === 'pose') {
-          color = POSE_COLORS[d[3]] ?? '#94a3b8'
+          color = POSE_COLORS[d[3]] ?? '#8d887e'
         } else if (colorMode === 'position') {
-          color = d[4] >= 0 ? POS_COLORS[d[4]] : '#64748b'
+          color = d[4] >= 0 ? POS_COLORS[d[4]] : '#746f65'
         }
 
         ctx.globalAlpha = isSelected ? 0.92 : (colorMode === 'standard' ? 0.30 : 0.46) * denseFactor
@@ -382,10 +382,10 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
   const activeSeason = seasons[activeIdx] ?? seasons[0]
   const selectedSeason = seasons[selectedIndex] ?? seasons[0]
   const yearTicks = [1946, 1955, 1965, 1975, 1985, 1995, 2005, 2015, 2026]
-  const accentHex = studyMode === 'socks' ? '#22d3ee' : '#f59e0b'
+  const accentHex = studyMode === 'socks' ? '#87b7cd' : '#d9ad65'
 
   return (
-    <div className="relative select-none">
+    <div className="relative min-w-[960px] select-none">
       <canvas
         ref={canvasRef}
         className="pointer-events-none absolute inset-0 h-full w-full"
@@ -421,16 +421,16 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
       >
         <defs>
           <linearGradient id="trendLineGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#60a5fa" />
-            <stop offset="48%" stopColor="#f59e0b" />
-            <stop offset="72%" stopColor="#f43f5e" />
-            <stop offset="100%" stopColor="#34d399" />
+            <stop offset="0%" stopColor="#7397a9" />
+            <stop offset="48%" stopColor="#d9ad65" />
+            <stop offset="72%" stopColor="#d5735e" />
+            <stop offset="100%" stopColor="#ded7c8" />
           </linearGradient>
           <linearGradient id="sockTrendGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#60a5fa" />
-            <stop offset="38%" stopColor="#22d3ee" />
-            <stop offset="68%" stopColor="#f59e0b" />
-            <stop offset="100%" stopColor="#a78bfa" />
+            <stop offset="0%" stopColor="#7397a9" />
+            <stop offset="38%" stopColor="#87b7cd" />
+            <stop offset="68%" stopColor="#d9ad65" />
+            <stop offset="100%" stopColor="#c6a996" />
           </linearGradient>
         </defs>
 
@@ -463,7 +463,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
                 x={(x1 + x2) / 2}
                 y={pad.top - 12}
                 textAnchor="middle"
-                className="fill-slate-400 text-[10.5px] font-display uppercase tracking-widest font-semibold"
+                className="fill-muted text-[12px] font-sans font-semibold"
               >
                 {era.short_name}
               </text>
@@ -482,7 +482,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
                 y1={y}
                 x2={W - pad.right}
                 y2={y}
-                stroke={isZero ? '#f59e0b' : '#252c3b'}
+                stroke={isZero ? '#d9ad65' : '#4b473e'}
                 strokeWidth={isZero ? 1.4 : 1}
                 strokeDasharray={isZero ? '5 4' : undefined}
                 opacity={isZero ? 0.7 : 1}
@@ -491,12 +491,12 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
                 x={pad.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                className={`${studyMode === 'both' ? 'fill-amber-300/90' : 'fill-slate-400'} text-[11px] font-mono-num`}
+                className={`${studyMode === 'both' ? 'fill-brass/90' : 'fill-muted'} text-[11px] font-mono-num`}
               >
                 {formatVal(tv)}
               </text>
               {isZero && (
-                <text x={W - pad.right - 4} y={y - 6} textAnchor="end" className="fill-amber-400/80 text-[10px] font-mono-num">
+                <text x={W - pad.right - 4} y={y - 6} textAnchor="end" className="fill-brass/80 text-[10px] font-mono-num">
                   KNEE LINE (0&quot;)
                 </text>
               )}
@@ -510,8 +510,8 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
             const y = yScaleSockRight(unit === 'in' ? tv : tv / 2.54)
             return (
               <g key={`rt-${tv}`}>
-                <line x1={W - pad.right} y1={y} x2={W - pad.right + 5} y2={y} stroke="#22d3ee" strokeWidth="1" opacity="0.6" />
-                <text x={W - pad.right + 10} y={y + 4} textAnchor="start" className="fill-cyan-300/90 text-[11px] font-mono-num">
+                <line x1={W - pad.right} y1={y} x2={W - pad.right + 5} y2={y} stroke="#87b7cd" strokeWidth="1" opacity="0.6" />
+                <text x={W - pad.right + 10} y={y + 4} textAnchor="start" className="fill-ocean/90 text-[11px] font-mono-num">
                   {unit === 'in' ? `${tv.toFixed(0)}"` : `${tv.toFixed(0)}cm`}
                 </text>
               </g>
@@ -520,10 +520,10 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
 
         {studyMode === 'both' && (
           <>
-            <text x={pad.left - 8} y={pad.top - 12} textAnchor="end" className="fill-amber-300 text-[9.5px] font-mono-num uppercase">
+            <text x={pad.left - 8} y={pad.top - 12} textAnchor="end" className="fill-brass text-[9.5px] font-mono-num uppercase">
               SHORTS
             </text>
-            <text x={W - pad.right + 8} y={pad.top - 12} textAnchor="start" className="fill-cyan-300 text-[9.5px] font-mono-num uppercase">
+            <text x={W - pad.right + 8} y={pad.top - 12} textAnchor="start" className="fill-ocean text-[9.5px] font-mono-num uppercase">
               SOCKS
             </text>
           </>
@@ -543,7 +543,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
               width={7}
               height={bh}
               rx={1}
-              fill={isSel ? '#e2e8f0' : studyMode === 'socks' ? '#22d3ee' : '#38bdf8'}
+              fill={isSel ? '#e9e4d9' : studyMode === 'socks' ? '#87b7cd' : '#87b7cd'}
               fillOpacity={isSel ? 0.55 : 0.14}
             />
           )
@@ -554,24 +554,24 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
           const x = xScale(yr)
           return (
             <g key={yr}>
-              <line x1={x} y1={pad.top + innerH} x2={x} y2={pad.top + innerH + 6} stroke="#475569" strokeWidth="1" />
-              <text x={x} y={pad.top + innerH + 22} textAnchor="middle" className="fill-slate-400 text-[11.5px] font-mono-num">
+              <line x1={x} y1={pad.top + innerH} x2={x} y2={pad.top + innerH + 6} stroke="#8d887e" strokeWidth="1" />
+              <text x={x} y={pad.top + innerH + 22} textAnchor="middle" className="fill-muted text-[11.5px] font-mono-num">
                 {yr}
               </text>
             </g>
           )
         })}
-        <line x1={pad.left} y1={pad.top + innerH} x2={W - pad.right} y2={pad.top + innerH} stroke="#334155" strokeWidth="1.2" />
+        <line x1={pad.left} y1={pad.top + innerH} x2={W - pad.right} y2={pad.top + innerH} stroke="#625d53" strokeWidth="1.2" />
 
         {/* Statistical Distribution Ribbons */}
         {showBands && iqrBandPath && (
-          <path d={iqrBandPath} fill={studyMode === 'socks' ? '#22d3ee' : '#f59e0b'} fillOpacity={0.11} />
+          <path d={iqrBandPath} fill={studyMode === 'socks' ? '#87b7cd' : '#d9ad65'} fillOpacity={0.11} />
         )}
         {showBands && ci95BandPath && (
-          <path d={ci95BandPath} fill={studyMode === 'socks' ? '#38bdf8' : '#fbbf24'} fillOpacity={studyMode === 'both' ? 0.16 : 0.22} />
+          <path d={ci95BandPath} fill={studyMode === 'socks' ? '#87b7cd' : '#dfb975'} fillOpacity={studyMode === 'both' ? 0.16 : 0.22} />
         )}
         {studyMode === 'both' && showBands && dualSockCiPath && (
-          <path d={dualSockCiPath} fill="#22d3ee" fillOpacity={0.16} />
+          <path d={dualSockCiPath} fill="#87b7cd" fillOpacity={0.16} />
         )}
 
         {/* Milestone Reference Verticals */}
@@ -579,11 +579,11 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
           const x = xScale(ms.year)
           return (
             <g key={`${ms.year}-${ms.label}`} opacity="0.6">
-              <line x1={x} y1={pad.top + 6} x2={x} y2={pad.top + innerH} stroke="#64748b" strokeWidth="1" strokeDasharray="2 4" />
+              <line x1={x} y1={pad.top + 6} x2={x} y2={pad.top + innerH} stroke="#746f65" strokeWidth="1" strokeDasharray="2 4" />
               <text
                 x={x + 4}
                 y={pad.top + innerH - 30}
-                className="fill-slate-400 text-[9.5px] font-medium"
+                className="fill-muted text-[9.5px] font-medium"
                 transform={`rotate(-90 ${x + 4} ${pad.top + innerH - 30})`}
               >
                 {ms.label}
@@ -597,7 +597,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
           <path
             d={raw2dTrendPath}
             fill="none"
-            stroke="#94a3b8"
+            stroke="#8d887e"
             strokeWidth="2"
             strokeDasharray="6 4"
             strokeOpacity="0.82"
@@ -606,7 +606,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
 
         {/* Raw Annual Mean Line */}
         {meanPath && studyMode !== 'both' && (
-          <path d={meanPath} fill="none" stroke="#e2e8f0" strokeWidth="1.2" strokeOpacity="0.45" strokeLinejoin="round" />
+          <path d={meanPath} fill="none" stroke="#e9e4d9" strokeWidth="1.2" strokeOpacity="0.45" strokeLinejoin="round" />
         )}
 
         {/* Primary Smoothed Historical Trend Line */}
@@ -614,7 +614,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
           <path
             d={trendPath}
             fill="none"
-            stroke={studyMode === 'socks' ? 'url(#sockTrendGrad)' : studyMode === 'both' ? '#f59e0b' : 'url(#trendLineGrad)'}
+            stroke={studyMode === 'socks' ? 'url(#sockTrendGrad)' : studyMode === 'both' ? '#d9ad65' : 'url(#trendLineGrad)'}
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -626,7 +626,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
           <path
             d={dualSockTrendPath}
             fill="none"
-            stroke="#22d3ee"
+            stroke="#87b7cd"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -636,9 +636,9 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
         {/* On-Chart Correlation Pill in 'both' Mode */}
         {studyMode === 'both' && correlationR !== undefined && (
           <g transform={`translate(${pad.left + 16}, ${pad.top + 14})`}>
-            <rect x="0" y="0" width="295" height="30" rx="8" fill="#0d141f" fillOpacity="0.92" stroke="#334155" strokeWidth="1" />
-            <text x="12" y="19" className="fill-slate-200 font-mono-num text-[11px] font-semibold">
-              1965–2026 Inverse Correlation: <tspan fill="#22d3ee">r = {correlationR.toFixed(2)}</tspan>
+            <rect x="0" y="0" width="295" height="30" rx="8" fill="#1d1c19" fillOpacity="0.92" stroke="#625d53" strokeWidth="1" />
+            <text x="12" y="19" className="fill-ink font-mono-num text-[11px] font-semibold">
+              Trend correlation since 1965 <tspan fill="#87b7cd">r = {correlationR.toFixed(2)}</tspan>
             </text>
           </g>
         )}
@@ -660,7 +660,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
               cy={yScale(getSeasonTrend(selectedSeason))}
               r="6.5"
               fill={accentHex}
-              stroke="#0e1116"
+              stroke="#1d1c19"
               strokeWidth="2.5"
             />
             {studyMode === 'both' && selectedSeason.sock && (
@@ -668,8 +668,8 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
                 cx={xScale(selectedSeason.start_year)}
                 cy={yScaleSockRight(selectedSeason.sock.trend_in)}
                 r="6.5"
-                fill="#22d3ee"
-                stroke="#0e1116"
+                fill="#87b7cd"
+                stroke="#1d1c19"
                 strokeWidth="2.5"
               />
             )}
@@ -685,7 +685,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
               x={Math.min(W - pad.right - 34, Math.max(pad.left + 34, xScale(selectedSeason.start_year)))}
               y={pad.top + innerH + 41.5}
               textAnchor="middle"
-              className="fill-[#0e1116] text-[11px] font-mono-num font-bold"
+              className="fill-[#1d1c19] text-[11px] font-mono-num font-bold"
             >
               {selectedSeason.season}
             </text>
@@ -700,7 +700,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
               y1={pad.top}
               x2={xScale(activeSeason.start_year)}
               y2={pad.top + innerH}
-              stroke="#e2e8f0"
+              stroke="#e9e4d9"
               strokeWidth="1"
               strokeDasharray="3 3"
               opacity="0.55"
@@ -709,8 +709,8 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
               cx={xScale(activeSeason.start_year)}
               cy={yScale(studyMode === 'both' ? getSeasonTrend(activeSeason) : getSeasonVal(activeSeason))}
               r="4.5"
-              fill="#e2e8f0"
-              stroke="#0e1116"
+              fill="#e9e4d9"
+              stroke="#1d1c19"
               strokeWidth="1.5"
             />
             {studyMode === 'both' && activeSeason.sock && (
@@ -718,8 +718,8 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
                 cx={xScale(activeSeason.start_year)}
                 cy={yScaleSockRight(activeSeason.sock.trend_in)}
                 r="4.5"
-                fill="#22d3ee"
-                stroke="#0e1116"
+                fill="#87b7cd"
+                stroke="#1d1c19"
                 strokeWidth="1.5"
               />
             )}
@@ -730,7 +730,7 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
       {/* Smart Floating Tooltip */}
       {hoveredIdx !== null && activeSeason && (
         <div
-          className="pointer-events-none absolute top-2 z-20 rounded-lg border border-slate-700/80 bg-[#151a24]/95 px-3.5 py-2.5 text-xs shadow-2xl backdrop-blur-md"
+          className="pointer-events-none absolute top-2 z-20 rounded-lg border border-line/80 bg-surface/95 px-3.5 py-2.5 text-xs shadow-sm backdrop-blur-md"
           style={{
             left: activeSeason.start_year > 1992 ? '72px' : undefined,
             right: activeSeason.start_year <= 1992 ? (studyMode === 'both' ? '74px' : '36px') : undefined,
@@ -738,8 +738,8 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
         >
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-4">
-              <span className="font-display text-sm font-bold tracking-wide text-white">{activeSeason.season} NBA</span>
-              <span className="font-mono-num text-[11px] text-sky-300">
+              <span className="font-display text-sm font-bold tracking-tight text-ink">{activeSeason.season} NBA</span>
+              <span className="font-mono-num text-[11px] text-ocean">
                 {studyMode === 'socks'
                   ? `${activeSeason.sock?.n_obs ?? 0} sock photos`
                   : `${activeSeason.n_unique_players}${activeSeason.roster_total_players ? `/${activeSeason.roster_total_players} (${activeSeason.coverage_pct}%)` : ' players'}`}
@@ -749,21 +749,21 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
             {studyMode === 'both' ? (
               <div className="space-y-0.5 font-mono-num">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-amber-300 font-semibold">
+                  <span className="text-brass font-semibold">
                     Shorts: {unit === 'in' ? `${activeSeason.trend_in.toFixed(1)}"` : `${activeSeason.trend_cm.toFixed(1)} cm`}
                   </span>
-                  <span className="text-slate-400">mean {unit === 'in' ? `${activeSeason.mean_in.toFixed(1)}"` : `${activeSeason.mean_cm.toFixed(1)}cm`}</span>
+                  <span className="text-muted">mean {unit === 'in' ? `${activeSeason.mean_in.toFixed(1)}"` : `${activeSeason.mean_cm.toFixed(1)}cm`}</span>
                 </div>
                 {activeSeason.sock && (
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-cyan-300 font-semibold">
+                    <span className="text-ocean font-semibold">
                       Socks: {unit === 'in' ? `${activeSeason.sock.trend_in.toFixed(1)}"` : `${activeSeason.sock.trend_cm.toFixed(1)} cm`}
                     </span>
-                    <span className="text-slate-400">{activeSeason.sock.trend_pct_shin.toFixed(0)}% shin</span>
+                    <span className="text-muted">{activeSeason.sock.trend_pct_shin.toFixed(0)}% shin</span>
                   </div>
                 )}
                 {activeSeason.sock && (
-                  <div className="text-[10.5px] text-slate-400">
+                  <div className="text-[10.5px] text-muted">
                     Striped: {activeSeason.sock.stripes_pct.toFixed(0)}% · Tights: {activeSeason.sock.tights_pct.toFixed(0)}%
                   </div>
                 )}
@@ -771,12 +771,12 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
             ) : studyMode === 'socks' && activeSeason.sock ? (
               <>
                 <div className="flex items-baseline gap-3 font-mono-num">
-                  <span className="text-cyan-300 font-semibold text-sm">
+                  <span className="text-ocean font-semibold text-sm">
                     Trend: {formatVal(getSeasonTrend(activeSeason))}
                   </span>
-                  <span className="text-slate-200">Mean: {formatVal(getSeasonVal(activeSeason))}</span>
+                  <span className="text-ink">Mean: {formatVal(getSeasonVal(activeSeason))}</span>
                 </div>
-                <div className="font-mono-num text-[11px] text-slate-400">
+                <div className="font-mono-num text-[11px] text-muted">
                   IQR: {formatVal(activeSeason.sock.q25_in * mult)}–{formatVal(activeSeason.sock.q75_in * mult)} · Striped{' '}
                   {activeSeason.sock.stripes_pct.toFixed(0)}% · Tights {activeSeason.sock.tights_pct.toFixed(0)}%
                 </div>
@@ -784,13 +784,13 @@ export const ShortsTrendChart: React.FC<ShortsTrendChartProps> = ({
             ) : (
               <>
                 <div className="flex items-baseline gap-3 font-mono-num">
-                  <span className="text-amber-300 font-semibold text-sm">
+                  <span className="text-brass font-semibold text-sm">
                     Trend: {formatVal(getSeasonTrend(activeSeason))}
                   </span>
-                  <span className="text-slate-200">Mean: {formatVal(getSeasonVal(activeSeason))}</span>
+                  <span className="text-ink">Mean: {formatVal(getSeasonVal(activeSeason))}</span>
                 </div>
                 {metric === 'outseam' && (
-                  <div className="font-mono-num text-[11px] text-slate-400">
+                  <div className="font-mono-num text-[11px] text-muted">
                     IQR: {formatVal(activeSeason.q25_in * mult)}–{formatVal(activeSeason.q75_in * mult)} · 95% CI: ±
                     {(((activeSeason.ci95_high_in - activeSeason.ci95_low_in) / 2) * mult).toFixed(2)}
                     {unit === 'in' ? '"' : 'cm'} · {activeSeason.n_players} photos

@@ -59,7 +59,7 @@ export const PlayerOverlaySvg: React.FC<{
         width={ov.crop_box_1000[2] - ov.crop_box_1000[0]}
         height={ov.crop_box_1000[3] - ov.crop_box_1000[1]}
         fill="none"
-        stroke="#38bdf8"
+        stroke="#567d93"
         strokeOpacity="0.32"
         strokeWidth="3"
         strokeDasharray="12 8"
@@ -69,9 +69,9 @@ export const PlayerOverlaySvg: React.FC<{
       {polyPoints && (
         <polygon
           points={polyPoints}
-          fill="#f59e0b"
+          fill="#b58a43"
           fillOpacity={showShortsDim ? 0.14 : 0.30}
-          stroke="#fbbf24"
+          stroke="#dfb975"
           strokeOpacity={showShortsDim ? 0.45 : 1}
           strokeWidth={showShortsDim ? 3 : 5}
           strokeLinejoin="round"
@@ -87,9 +87,9 @@ export const PlayerOverlaySvg: React.FC<{
             <polygon
               key={`sock-poly-${idx}`}
               points={pts}
-              fill="#22d3ee"
+              fill="#31566b"
               fillOpacity={studyMode === 'shorts' ? 0.25 : 0.42}
-              stroke="#67e8f9"
+              stroke="#b3ccdb"
               strokeWidth={studyMode === 'shorts' ? 3.5 : 5.5}
               strokeLinejoin="round"
             />
@@ -108,14 +108,14 @@ export const PlayerOverlaySvg: React.FC<{
             y1={pa[1]}
             x2={pb[0]}
             y2={pb[1]}
-            stroke="#34d399"
+            stroke="#8d887e"
             strokeOpacity="0.68"
             strokeWidth="4"
           />
         )
       })}
       {Object.entries(ov.joints_1000).map(([k, [jx, jy]]) => (
-        <circle key={k} cx={jx} cy={jy} r="6.5" fill="#34d399" stroke="#0e1116" strokeWidth="2.5" />
+        <circle key={k} cx={jx} cy={jy} r="6.5" fill="#8d887e" stroke="#1d1c19" strokeWidth="2.5" />
       ))}
 
       {/* Sock Top Cuff Markers */}
@@ -126,7 +126,7 @@ export const PlayerOverlaySvg: React.FC<{
             cx={cx}
             cy={cy}
             r={studyMode === 'shorts' ? 8 : 11}
-            fill="#f43f5e"
+            fill="#b64832"
             stroke="#ffffff"
             strokeWidth="3"
           />
@@ -135,9 +135,9 @@ export const PlayerOverlaySvg: React.FC<{
       {/* Waistband & Hem Measurement Lines */}
       {!showShortsDim && (
         <>
-          <line x1={Math.max(10, sx1 - 24)} y1={ov.waist_y_1000} x2={caliperX} y2={ov.waist_y_1000} stroke="#fbbf24" strokeWidth="4" />
-          <line x1={Math.max(10, sx1 - 24)} y1={ov.hem_y_1000} x2={caliperX} y2={ov.hem_y_1000} stroke="#fbbf24" strokeWidth="4" />
-          <line x1={caliperX - 6} y1={ov.waist_y_1000} x2={caliperX - 6} y2={ov.hem_y_1000} stroke="#fbbf24" strokeWidth="5" />
+          <line x1={Math.max(10, sx1 - 24)} y1={ov.waist_y_1000} x2={caliperX} y2={ov.waist_y_1000} stroke="#dfb975" strokeWidth="4" />
+          <line x1={Math.max(10, sx1 - 24)} y1={ov.hem_y_1000} x2={caliperX} y2={ov.hem_y_1000} stroke="#dfb975" strokeWidth="4" />
+          <line x1={caliperX - 6} y1={ov.waist_y_1000} x2={caliperX - 6} y2={ov.hem_y_1000} stroke="#dfb975" strokeWidth="5" />
         </>
       )}
 
@@ -148,7 +148,7 @@ export const PlayerOverlaySvg: React.FC<{
           y1={ov.knee_y_1000}
           x2={Math.min(990, sx2 + 30)}
           y2={ov.knee_y_1000}
-          stroke="#f87171"
+          stroke="#b64832"
           strokeWidth="3.5"
           strokeDasharray="10 7"
           strokeOpacity="0.82"
@@ -161,7 +161,7 @@ export const PlayerOverlaySvg: React.FC<{
         y1={ov.head_top_y_1000}
         x2={Math.max(20, ov.crop_box_1000[0] + 12)}
         y2={ov.foot_bottom_y_1000}
-        stroke="#38bdf8"
+        stroke="#567d93"
         strokeWidth="4"
         strokeOpacity="0.65"
       />
@@ -169,7 +169,7 @@ export const PlayerOverlaySvg: React.FC<{
       {/* Outseam Callout Label */}
       {!showShortsDim && (
         <g transform={`translate(${Math.min(790, Math.max(40, sx2 + 12))}, ${Math.max(60, (ov.waist_y_1000 + ov.hem_y_1000) / 2 - 22)})`}>
-          <rect x="0" y="0" width="165" height="48" rx="10" fill="#0e1116" fillOpacity="0.88" stroke="#fbbf24" strokeWidth="3" />
+          <rect x="0" y="0" width="165" height="48" rx="10" fill="#1d1c19" fillOpacity="0.88" stroke="#dfb975" strokeWidth="3" />
           <text x="82" y="33" textAnchor="middle" fill="#fde68a" fontSize="28" fontWeight="700" fontFamily="IBM Plex Mono, monospace">
             {label}
           </text>
@@ -184,8 +184,8 @@ export const PlayerOverlaySvg: React.FC<{
             Math.max(80, sockOv.cuff_pts_1000[0][1] - 24),
           )})`}
         >
-          <rect x="0" y="0" width="165" height="48" rx="10" fill="#081a24" fillOpacity="0.92" stroke="#22d3ee" strokeWidth="3" />
-          <text x="82" y="33" textAnchor="middle" fill="#67e8f9" fontSize="28" fontWeight="700" fontFamily="IBM Plex Mono, monospace">
+          <rect x="0" y="0" width="165" height="48" rx="10" fill="#081a24" fillOpacity="0.92" stroke="#31566b" strokeWidth="3" />
+          <text x="82" y="33" textAnchor="middle" fill="#b3ccdb" fontSize="28" fontWeight="700" fontFamily="IBM Plex Mono, monospace">
             {sockLabel}
           </text>
         </g>
@@ -220,23 +220,23 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
   const activeConf = studyMode === 'socks' && sock ? sock.confidence : player.confidence
   const confBadge =
     activeConf === 'high'
-      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+      ? 'bg-stone/15 text-stone border-stone/30'
       : activeConf === 'medium'
-        ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-        : 'bg-slate-500/20 text-slate-300 border-slate-500/30'
+        ? 'bg-brass/15 text-brass border-brass/30'
+        : 'bg-muted/20 text-ink border-muted/30'
 
   return (
     <div
       onClick={onFocus}
-      className={`group relative flex flex-col overflow-hidden rounded-xl border transition-all cursor-pointer ${
+      className={`group relative flex flex-col overflow-hidden rounded-lg border transition-all cursor-pointer ${
         isFocused
           ? studyMode === 'socks'
-            ? 'border-cyan-400/80 bg-[#15212d] shadow-[0_0_24px_rgba(34,211,238,0.16)]'
-            : 'border-amber-400/80 bg-[#181f2c] shadow-[0_0_24px_rgba(245,158,11,0.16)]'
-          : 'border-slate-800 bg-[#141923] hover:border-slate-600/80'
+            ? 'border-ocean/80 bg-surface shadow-[0_0_24px_rgba(34,211,238,0.16)]'
+            : 'border-brass/80 bg-surface shadow-[0_0_24px_rgba(245,158,11,0.16)]'
+          : 'border-line bg-surface hover:border-stone/80'
       }`}
     >
-      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-[#0b0e14]">
+      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-surface">
         <div
           className="relative max-h-full max-w-full"
           style={{
@@ -263,25 +263,25 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
         {/* Top-left Derived Metric Pill(s) */}
         <div className="absolute left-2.5 top-2.5 flex flex-col gap-1">
           {studyMode === 'socks' && sockLen ? (
-            <div className="flex items-center gap-1.5 rounded-md border border-cyan-400/50 bg-[#081722]/90 px-2.5 py-1 backdrop-blur-sm">
-              <Ruler className="h-3.5 w-3.5 text-cyan-400" />
-              <span className="font-mono-num text-sm font-bold text-cyan-300">{sockLen}</span>
-              <span className="font-mono-num text-[10px] text-cyan-200/75">sock</span>
+            <div className="flex items-center gap-1.5 rounded-md border border-ocean/50 bg-surface/90 px-2.5 py-1 backdrop-blur-sm">
+              <Ruler className="h-3.5 w-3.5 text-ocean" />
+              <span className="font-mono-num text-sm font-bold text-ocean">{sockLen}</span>
+              <span className="font-mono-num text-[10px] text-ocean/75">sock</span>
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 rounded-md border border-amber-400/40 bg-[#0e1116]/85 px-2.5 py-1 backdrop-blur-sm">
-              <Ruler className="h-3.5 w-3.5 text-amber-400" />
-              <span className="font-mono-num text-sm font-bold text-amber-300">{derivedLen}</span>
+            <div className="flex items-center gap-1.5 rounded-md border border-brass/40 bg-paper/85 px-2.5 py-1 backdrop-blur-sm">
+              <Ruler className="h-3.5 w-3.5 text-brass" />
+              <span className="font-mono-num text-sm font-bold text-brass">{derivedLen}</span>
             </div>
           )}
 
           {studyMode !== 'socks' && sockLen && (
-            <div className="inline-flex w-fit items-center gap-1 rounded border border-cyan-400/35 bg-[#081722]/85 px-1.5 py-0.5 font-mono-num text-[10.5px] font-semibold text-cyan-300 backdrop-blur-sm">
+            <div className="inline-flex w-fit items-center gap-1 rounded border border-ocean/35 bg-surface/85 px-1.5 py-0.5 font-mono-num text-[10.5px] font-semibold text-ocean backdrop-blur-sm">
               Sock {sockLen}
             </div>
           )}
           {studyMode === 'socks' && (
-            <div className="inline-flex w-fit items-center gap-1 rounded border border-amber-400/30 bg-[#0e1116]/85 px-1.5 py-0.5 font-mono-num text-[10.5px] text-amber-300/90 backdrop-blur-sm">
+            <div className="inline-flex w-fit items-center gap-1 rounded border border-brass/30 bg-paper/85 px-1.5 py-0.5 font-mono-num text-[10.5px] text-brass/90 backdrop-blur-sm">
               Shorts {derivedLen}
             </div>
           )}
@@ -295,13 +295,13 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
             onOpenModal()
           }}
           title="Inspect photo & 3D CV breakdown"
-          className="absolute right-2.5 top-2.5 rounded-md border border-slate-700/80 bg-[#0e1116]/80 p-1.5 text-slate-300 opacity-85 transition hover:border-amber-400/60 hover:text-amber-300"
+          className="absolute right-2.5 top-2.5 rounded-md border border-line/80 bg-paper/80 p-1.5 text-ink opacity-85 transition hover:border-brass/60 hover:text-brass"
         >
           <Eye className="h-3.5 w-3.5" />
         </button>
 
         {/* Bottom-left Height Pill */}
-        <div className="absolute bottom-2 left-2.5 rounded bg-[#0e1116]/85 px-2 py-0.5 font-mono-num text-[11px] text-slate-200 backdrop-blur-sm">
+        <div className="absolute bottom-2 left-2.5 rounded bg-paper/85 px-2 py-0.5 font-mono-num text-[11px] text-ink backdrop-blur-sm">
           HT {player.height_display} ·{' '}
           {studyMode === 'socks' && sock ? `${sock.pct_shin.toFixed(0)}% shin` : `${player.pct_height.toFixed(1)}%`}
         </div>
@@ -311,45 +311,45 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
       <div className="flex flex-1 flex-col justify-between p-3">
         <div>
           <div className="flex items-start justify-between gap-2">
-            <h4 className="font-display text-lg font-bold leading-tight tracking-wide text-white">
+            <h4 className="font-display text-lg font-bold leading-tight tracking-tight text-ink">
               {player.player_name}
             </h4>
             <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-mono-num uppercase ${confBadge}`}>
               {activeConf}
             </span>
           </div>
-          <p className="mt-0.5 truncate text-xs text-slate-400">
+          <p className="mt-0.5 truncate text-xs text-muted">
             {player.team || 'NBA'} {player.honors[0] ? `· ${player.honors[0]}` : ''}
           </p>
         </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-1 font-mono-num text-[10px]">
-          <span className="rounded bg-slate-800/90 px-1.5 py-0.5 text-slate-300 capitalize">
+          <span className="rounded bg-line/90 px-1.5 py-0.5 text-ink capitalize">
             {player.pose.replace(/_/g, ' ').split(' ')[0]}
           </span>
           {studyMode === 'socks' && sock ? (
             <>
               {sock.has_3d_pose && sock.tibia_pitch_deg !== null && (
-                <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-300">
+                <span className="rounded bg-ocean/15 px-1.5 py-0.5 text-ocean">
                   3D shin {sock.tibia_pitch_deg.toFixed(0)}°
                 </span>
               )}
               {sock.has_stripes && (
-                <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">Striped</span>
+                <span className="rounded bg-brass/15 px-1.5 py-0.5 text-brass">Striped</span>
               )}
               {sock.wearing_tights && (
-                <span className="rounded bg-violet-500/20 px-1.5 py-0.5 text-violet-300">Tights</span>
+                <span className="rounded bg-signal/20 px-1.5 py-0.5 text-signal">Tights</span>
               )}
             </>
           ) : (
             <>
               {player.has_3d_pose && player.thigh_pitch_deg !== null && (
-                <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-sky-300">
+                <span className="rounded bg-ocean/15 px-1.5 py-0.5 text-ocean">
                   3D {player.thigh_pitch_deg.toFixed(0)}°
                 </span>
               )}
               {Math.abs(player.pose_correction_in) >= 0.25 && (
-                <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-emerald-300">
+                <span className="rounded bg-stone/15 px-1.5 py-0.5 text-stone">
                   {player.pose_correction_in > 0 ? '+' : ''}
                   {unit === 'in'
                     ? `${player.pose_correction_in.toFixed(1)}"`
@@ -358,13 +358,13 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
                 </span>
               )}
               {sock?.has_stripes && (
-                <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-300">Striped</span>
+                <span className="rounded bg-ocean/15 px-1.5 py-0.5 text-ocean">Striped</span>
               )}
             </>
           )}
         </div>
 
-        <div className="mt-2 flex items-center justify-between border-t border-slate-800/90 pt-2 text-[11px] text-slate-400">
+        <div className="mt-2 flex items-center justify-between border-t border-line/90 pt-2 text-[11px] text-muted">
           <span className="flex items-center gap-1 font-mono-num">
             {studyMode === 'socks' && sock ? (
               sock.above_shoe_in !== null ? (
@@ -402,7 +402,7 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex shrink-0 items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono-num text-[9.5px] font-medium text-emerald-300 transition hover:border-emerald-400/60 hover:text-emerald-200"
+              className="inline-flex shrink-0 items-center gap-1 rounded border border-stone/30 bg-stone/10 px-1.5 py-0.5 font-mono-num text-[9.5px] font-medium text-stone transition hover:border-stone/60 hover:text-stone"
               title={attributionTitle}
             >
               <span>{licenseBadge}</span>
@@ -410,7 +410,7 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
             </a>
           ) : (
             <span
-              className="inline-flex shrink-0 items-center rounded border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 font-mono-num text-[9.5px] text-emerald-300"
+              className="inline-flex shrink-0 items-center rounded border border-stone/25 bg-stone/10 px-1.5 py-0.5 font-mono-num text-[9.5px] text-stone"
               title={attributionTitle}
             >
               {licenseBadge}
@@ -419,7 +419,7 @@ export const PlayerPhotoCard: React.FC<PlayerPhotoCardProps> = ({
         </div>
 
         {isFocused && (
-          <div className={`mt-2 flex items-center gap-1 text-[10.5px] font-medium ${studyMode === 'socks' ? 'text-cyan-300' : 'text-amber-300'}`}>
+          <div className={`mt-2 flex items-center gap-1 text-[10.5px] font-medium ${studyMode === 'socks' ? 'text-ocean' : 'text-brass'}`}>
             <Sparkles className="h-3 w-3" /> Shown on silhouette scale
           </div>
         )}

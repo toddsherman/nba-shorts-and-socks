@@ -16,3 +16,4 @@
 - **R14**: Redesign the vertical (`9:16`) Short video for smartphone readability (larger fonts, simplified scannable layouts) synced to the user's finalized script ending with `"I had a lot of fun with this project, but the funny thing is, I'm not even into basketball."`.
 - **R15**: Publish the web explorer to `https://www.todd.sh/shortsandsocks`, excluding all unlicensed/editorial photographs while keeping all 3,698 shorts and 2,428 socks measurements and verified Public Domain / Creative Commons photos.
 - **R16**: Prepare a detailed methodology writeup covering how the analysis was done, every model/lab used, and explicitly noting that **Gemini Neon** orchestrated the local models, and publish all clean project code to GitHub.
+- **R17** — Name the project NBA Shorts & Socks, follow the todd.sh project style guide and use a new thumbnail for the homepage and social previews.

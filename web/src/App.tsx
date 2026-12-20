@@ -7,11 +7,9 @@ import {
   Pause,
   Play,
   Ruler,
-  Scan,
   Search,
   ShieldCheck,
   Sparkles,
-  TrendingUp,
   Users,
   X,
 } from 'lucide-react'
@@ -79,6 +77,10 @@ export default function App() {
         return r.json()
       })
       .then((d: DatasetPayload) => {
+        const palette = ['#31566b', '#756c5d', '#936922', '#b64832', '#544f46']
+        for (const eras of [d.eras, d.sock_eras]) {
+          eras?.forEach((era, i) => { era.color = palette[i % palette.length] })
+        }
         setDataset(d)
         // Start on iconic 1975-76 (8 licensed CC/PD photos with both shorts + socks)
         const idx75 = d.seasons.findIndex((s) => s.start_year === 1975)
@@ -293,9 +295,9 @@ export default function App() {
   if (error) {
     return (
       <div className="flex min-h-screen items-center justify-center p-8 text-center">
-        <div className="max-w-md rounded-xl border border-red-500/40 bg-red-950/30 p-6">
-          <h1 className="font-display text-2xl font-bold text-red-300">Dataset Not Loaded</h1>
-          <p className="mt-2 text-sm text-slate-300">{error}</p>
+        <div className="max-w-md rounded-lg border border-signal/40 bg-signal/30 p-6">
+          <h1 className="font-display text-2xl font-bold text-signal">Dataset Not Loaded</h1>
+          <p className="mt-2 text-sm text-ink">{error}</p>
         </div>
       </div>
     )
@@ -303,7 +305,7 @@ export default function App() {
 
   if (!dataset || !currentSeason) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-slate-400 font-mono-num text-sm">
+      <div className="flex min-h-screen items-center justify-center text-muted font-mono-num text-sm">
         Loading 81 years of NBA Shorts &amp; Socks measurements...
       </div>
     )
@@ -346,7 +348,7 @@ export default function App() {
     studyMode === 'both' || (studyMode === 'shorts' && metric === 'outseam') || (studyMode === 'socks' && sockMetric === 'sock_height')
 
   return (
-    <div className="min-h-screen bg-[#0e1116] text-[#f3efe6]">
+    <div className="min-h-screen bg-paper text-ink">
       {/* Shared 40px sticky todd.sh return bar */}
       <nav className="todd-return-bar" aria-label="Site navigation">
         <a href="https://www.todd.sh">← todd.sh</a>
@@ -355,84 +357,27 @@ export default function App() {
         </a>
       </nav>
 
-      <div
-        className={`pointer-events-none fixed inset-x-0 top-10 h-96 ${
-          studyMode === 'socks'
-            ? 'bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.12),transparent_68%)]'
-            : 'bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.11),transparent_68%)]'
-        }`}
-      />
-
-      <div className="relative mx-auto max-w-[1380px] px-4 py-7 sm:px-6 lg:px-8 space-y-7">
-        {/* ================= HERO HEADER ================= */}
-        <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between border-b border-slate-800/90 pb-6">
+      <div className="relative mx-auto max-w-[1380px] px-5 py-8 sm:px-6 lg:px-10 lg:pt-14 space-y-7">
+        <header className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono-num text-[11px] uppercase tracking-widest ${
-                studyMode === 'socks'
-                  ? 'border-cyan-500/35 bg-cyan-500/10 text-cyan-300'
-                  : 'border-amber-500/35 bg-amber-500/10 text-amber-300'
-              }`}
-            >
-              <Scan className="h-3.5 w-3.5" />
-              1946–47 to 2026–27 · Full-League Scale · 3D Pose-Corrected CV Study
-            </div>
-            <h1 className="mt-3 font-display text-4xl sm:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-white">
-              {studyMode === 'socks' ? (
-                <>
-                  The Rise, Drop &amp; Revival of <span className="text-cyan-400">NBA Socks</span>
-                </>
-              ) : studyMode === 'both' ? (
-                <>
-                  81 Years of <span className="text-amber-400">NBA Shorts</span> vs. <span className="text-cyan-400">Socks</span>
-                </>
-              ) : (
-                <>
-                  The Rise &amp; Retraction of <span className="text-amber-400">NBA Shorts</span>
-                </>
-              )}
+            <h1 className="font-display text-[clamp(2.5rem,6vw,4.75rem)] font-bold leading-none tracking-[-0.045em]">
+              NBA Shorts &amp; Socks
             </h1>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
-              {studyMode === 'socks' && sock_summary ? (
-                <>
-                  Derived 3D tibia-corrected sock heights above the ankle across all{' '}
-                  <strong className="text-white">{sock_summary.total_seasons} NBA seasons</strong> from{' '}
-                  <strong className="text-white">{sock_summary.total_observations.toLocaleString()} verified lower-leg photographs</strong>{' '}
-                  covering <strong className="text-cyan-300">{sock_summary.unique_players.toLocaleString()} unique NBA players</strong>{' '}
-                  (avg {sock_summary.avg_per_season}/season) — revealing an almost exact inverse mirror against shorts length since 1965 (
-                  <strong className="text-cyan-300">r = {sock_summary.shorts_socks_trend_r_since_1965.toFixed(2)}</strong>).
-                </>
-              ) : studyMode === 'both' && sock_summary ? (
-                <>
-                  Comparing <strong className="text-amber-300">{summary.total_observations.toLocaleString()} shorts outseams</strong> and{' '}
-                  <strong className="text-cyan-300">{sock_summary.total_observations.toLocaleString()} sock heights</strong> across the exact
-                  same 81-season NBA archive ({summary.unique_players.toLocaleString()} players): as shorts dropped toward the knee, socks retreated
-                  to the ankle (<strong className="text-white">r = {sock_summary.shorts_socks_r_since_1965.toFixed(2)}</strong> raw ·{' '}
-                  <strong className="text-cyan-300">{sock_summary.shorts_socks_trend_r_since_1965.toFixed(2)}</strong> smoothed since 1965).
-                </>
-              ) : (
-                <>
-                  Derived 3D pose-corrected outseam lengths across all <strong className="text-white">{summary.total_seasons} NBA seasons</strong> from{' '}
-                  <strong className="text-white">{summary.total_observations.toLocaleString()} verified photographs</strong> covering{' '}
-                  <strong className="text-amber-300">{summary.unique_players.toLocaleString()} unique NBA players</strong>
-                  {summary.total_census_unique_players
-                    ? ` (${Math.round((100 * summary.unique_players) / summary.total_census_unique_players)}% of all ${summary.total_census_unique_players.toLocaleString()} players in NBA history · avg ${summary.avg_per_season}/season)`
-                    : ` (avg ${summary.avg_per_season}/season)`}
-                  , compensating every measurement for 3D thigh pitch, knee bend, and crouch compression.
-                </>
-              )}
+            <p className="mt-5 max-w-[65ch] text-lg sm:text-xl leading-relaxed">
+              When NBA shorts got longer, did socks get shorter? I used local AI models to measure
+              both in player photos from 81 seasons, from 1946–47 through 2026–27.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
             {/* Global Study Mode Switcher */}
             {sock_summary && (
-              <div className="inline-flex rounded-lg border border-slate-700/90 bg-[#141923] p-1 font-mono-num text-xs">
+              <div className="inline-flex max-w-full rounded-md border border-line bg-surface p-1 text-xs">
                 <button
                   type="button"
                   onClick={() => handleStudyModeChange('shorts')}
                   className={`rounded-md px-3 py-1.5 font-semibold transition ${
-                    studyMode === 'shorts' ? 'bg-amber-400 text-[#0e1116]' : 'text-slate-300 hover:text-white'
+                    studyMode === 'shorts' ? 'bg-ink text-paper' : 'text-ink'
                   }`}
                 >
                   Shorts
@@ -441,7 +386,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleStudyModeChange('socks')}
                   className={`rounded-md px-3 py-1.5 font-semibold transition ${
-                    studyMode === 'socks' ? 'bg-cyan-400 text-[#0e1116]' : 'text-slate-300 hover:text-white'
+                    studyMode === 'socks' ? 'bg-ink text-paper' : 'text-ink'
                   }`}
                 >
                   Sock Height
@@ -451,8 +396,8 @@ export default function App() {
                   onClick={() => handleStudyModeChange('both')}
                   className={`rounded-md px-3 py-1.5 font-semibold transition ${
                     studyMode === 'both'
-                      ? 'bg-gradient-to-r from-amber-400 to-cyan-400 text-[#0e1116]'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-ink text-paper'
+                      : 'text-ink'
                   }`}
                 >
                   Shorts vs. Socks
@@ -460,12 +405,12 @@ export default function App() {
               </div>
             )}
 
-            <div className="inline-flex rounded-lg border border-slate-700/90 bg-[#141923] p-1 font-mono-num text-xs">
+            <div className="inline-flex max-w-full rounded-md border border-line bg-surface p-1 text-xs">
               <button
                 type="button"
                 onClick={() => setUnit('in')}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  unit === 'in' ? 'bg-slate-200 text-[#0e1116]' : 'text-slate-300 hover:text-white'
+                  unit === 'in' ? 'bg-ink text-paper' : 'text-ink'
                 }`}
               >
                 in
@@ -474,7 +419,7 @@ export default function App() {
                 type="button"
                 onClick={() => setUnit('cm')}
                 className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
-                  unit === 'cm' ? 'bg-slate-200 text-[#0e1116]' : 'text-slate-300 hover:text-white'
+                  unit === 'cm' ? 'bg-ink text-paper' : 'text-ink'
                 }`}
               >
                 cm
@@ -485,132 +430,132 @@ export default function App() {
 
         {/* ================= KEY FINDINGS KPI STRIP ================= */}
         {studyMode === 'socks' && sock_summary ? (
-          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-cyan-400">Tube-Sock Peak Trend</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+          <section className="findings grid grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-ocean">Tube-Sock Peak Trend</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(sock_summary.peak_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
-                Peak in <span className="text-slate-200 font-medium">{sock_summary.peak_season.season}</span> ·{' '}
+              <div className="mt-1 text-xs text-muted">
+                Peak in <span className="text-ink font-medium">{sock_summary.peak_season.season}</span> ·{' '}
                 {sock_summary.stripes_pct_1970s.toFixed(0)}% striped (1970s)
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-amber-400">Low-Ankle Trough</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-brass">Low-Ankle Trough</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(sock_summary.lowest_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
-                Low in <span className="text-slate-200 font-medium">{sock_summary.lowest_season.season}</span> (−
+              <div className="mt-1 text-xs text-muted">
+                Low in <span className="text-ink font-medium">{sock_summary.lowest_season.season}</span> (−
                 {fmtLen(sock_summary.peak_drop_in)} from peak)
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-violet-400">Current 2026–27</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-signal">Current 2026–27</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(sock_summary.latest_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 +{fmtLen(sock_summary.modern_rebound_in)} rebound · {sock_summary.tights_pct_2020s.toFixed(0)}% tights (2020s)
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-emerald-400">Sock Scale &amp; 3D Tibia</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-stone">Sock Scale &amp; 3D Tibia</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {sock_summary.total_observations.toLocaleString()}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 {sock_summary.unique_players.toLocaleString()} players · {sock_summary.avg_per_season}/yr ·{' '}
                 {(sock_pose_analysis?.pct_with_3d_pose ?? 72).toFixed(0)}% 3D shin
               </div>
             </div>
           </section>
         ) : studyMode === 'both' && sock_summary ? (
-          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-cyan-400">Inverse Mirror (1965–2026)</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-cyan-300">
+          <section className="findings grid grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-ocean">Correlation since 1965</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ocean">
                 r = {sock_summary.shorts_socks_trend_r_since_1965.toFixed(2)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 Raw season means: r = {sock_summary.shorts_socks_r_since_1965.toFixed(2)} (all 81 yrs: {sock_summary.shorts_socks_r_all.toFixed(2)})
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-amber-400">Shorts Swing</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-brass">Shorts length</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(summary.shortest_season.trend_in)} → {fmtLen(summary.longest_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 +{fmtLen(summary.peak_gain_in)} to {summary.longest_season.season}, now {fmtLen(summary.latest_season.trend_in)}
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-sky-400">Sock Swing</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-ocean">Sock height</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(sock_summary.peak_season.trend_in)} → {fmtLen(sock_summary.lowest_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 −{fmtLen(sock_summary.peak_drop_in)} to {sock_summary.lowest_season.season}, now {fmtLen(sock_summary.latest_season.trend_in)}
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-emerald-400">Paired 81-Year Dataset</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-stone">Measurements</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {summary.total_observations.toLocaleString()} / {sock_summary.total_observations.toLocaleString()}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 Shorts &amp; sock measurements · {summary.unique_players.toLocaleString()} players
               </div>
             </div>
           </section>
         ) : (
-          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-blue-400">Shortest Era Trend</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+          <section className="findings grid grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-ocean">Shortest Era Trend</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(summary.shortest_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
-                Low in <span className="text-slate-200 font-medium">{summary.shortest_season.season}</span> (mean{' '}
+              <div className="mt-1 text-xs text-muted">
+                Low in <span className="text-ink font-medium">{summary.shortest_season.season}</span> (mean{' '}
                 {fmtLen(summary.shortest_season.mean_in)})
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-rose-400">Peak Baggy Trend</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-signal">Peak Baggy Trend</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(summary.longest_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
-                Peak in <span className="text-slate-200 font-medium">{summary.longest_season.season}</span> (+
+              <div className="mt-1 text-xs text-muted">
+                Peak in <span className="text-ink font-medium">{summary.longest_season.season}</span> (+
                 {fmtLen(summary.peak_gain_in)} from low)
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-emerald-400">Current 2026–27</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-stone">Current 2026–27</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {fmtLen(summary.latest_season.trend_in)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 {fmtLen(summary.modern_pullback_in)} shorter than baggy peak
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#131822] p-4">
-              <div className="font-mono-num text-[11px] uppercase tracking-wider text-amber-400">League-Wide Scale &amp; 3D Pose</div>
-              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-white">
+            <div className="rounded-lg border border-line bg-paper p-4">
+              <div className="font-mono-num text-[11px] uppercase tracking-wider text-brass">League-Wide Scale &amp; 3D Pose</div>
+              <div className="mt-1 font-mono-num text-2xl sm:text-3xl font-bold text-ink">
                 {summary.total_observations.toLocaleString()}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-muted">
                 {summary.unique_players.toLocaleString()} players · {summary.avg_per_season}/yr · {pose_analysis.pct_with_3d_pose.toFixed(0)}% 3D pose
               </div>
             </div>
@@ -618,29 +563,18 @@ export default function App() {
         )}
 
         {/* ================= MAIN ANALYTICAL CHART ================= */}
-        <section className="rounded-2xl border border-slate-800/90 bg-[#131822] p-4 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+        <section className="trend-panel rounded-lg p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-line">
             <div>
-              <div
-                className={`flex items-center gap-2 text-xs font-mono-num uppercase tracking-widest ${
-                  studyMode === 'socks' ? 'text-cyan-400' : 'text-amber-400'
-                }`}
-              >
-                <TrendingUp className="h-4 w-4" />
-                {studyMode === 'socks'
-                  ? '3D Tibia-Corrected Sock Height Over Time (1946–2027)'
-                  : studyMode === 'both'
-                    ? 'Dual-Axis Mirror Curve: NBA Shorts Outseam vs. Sock Height (1946–2027)'
-                    : '3D Pose-Corrected Shorts Length Over Time (1946–2027)'}
-              </div>
-              <h2 className="mt-0.5 font-display text-2xl sm:text-3xl font-bold tracking-wide text-white">
-                Click or Drag Anywhere on the Chart to Scrub the Timeline
+              <h2 className="font-display text-2xl sm:text-3xl font-bold">
+                {studyMode === 'both' ? 'Shorts length and sock height' : studyMode === 'socks' ? 'Sock height' : 'Shorts length'} by season
               </h2>
+              <p className="mt-1 text-sm text-ink">Click or drag across the chart to choose a season.</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               {studyMode === 'shorts' && (
-                <div className="inline-flex rounded-lg border border-slate-700/80 bg-[#0e121a] p-0.5 text-xs">
+                <div className="inline-flex rounded-lg border border-line/80 bg-surface p-0.5 text-xs">
                   {(
                     [
                       ['outseam', 'Outseam'],
@@ -653,7 +587,7 @@ export default function App() {
                       type="button"
                       onClick={() => setMetric(mKey)}
                       className={`rounded-md px-2.5 py-1 font-medium transition ${
-                        metric === mKey ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
+                        metric === mKey ? 'bg-line text-ink' : 'text-muted hover:text-ink'
                       }`}
                     >
                       {mLabel}
@@ -663,7 +597,7 @@ export default function App() {
               )}
 
               {studyMode === 'socks' && (
-                <div className="inline-flex rounded-lg border border-slate-700/80 bg-[#0e121a] p-0.5 text-xs">
+                <div className="inline-flex rounded-lg border border-line/80 bg-surface p-0.5 text-xs">
                   {(
                     [
                       ['sock_height', 'Above Ankle'],
@@ -676,7 +610,7 @@ export default function App() {
                       type="button"
                       onClick={() => setSockMetric(mKey)}
                       className={`rounded-md px-2.5 py-1 font-medium transition ${
-                        sockMetric === mKey ? 'bg-cyan-500/25 text-cyan-200' : 'text-slate-400 hover:text-slate-200'
+                        sockMetric === mKey ? 'bg-ocean/25 text-ocean' : 'text-muted hover:text-ink'
                       }`}
                     >
                       {mLabel}
@@ -691,16 +625,16 @@ export default function App() {
                 className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                   showPlayersScatter
                     ? studyMode === 'socks'
-                      ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200'
-                      : 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                    : 'border-slate-700 bg-[#0e121a] text-slate-400'
+                      ? 'border-ocean/40 bg-ocean/10 text-ocean'
+                      : 'border-brass/40 bg-brass/10 text-brass'
+                    : 'border-line bg-surface text-muted'
                 }`}
               >
                 Density Dots
               </button>
 
               {studyMode !== 'both' && (
-                <div className="inline-flex rounded-lg border border-slate-700/80 bg-[#0e121a] p-0.5 text-xs">
+                <div className="inline-flex rounded-lg border border-line/80 bg-surface p-0.5 text-xs">
                   {(
                     [
                       ['standard', 'Era'],
@@ -713,7 +647,7 @@ export default function App() {
                       type="button"
                       onClick={() => setColorMode(ck)}
                       className={`rounded-md px-2 py-1 font-medium transition ${
-                        colorMode === ck ? 'bg-sky-500/25 text-sky-200' : 'text-slate-400 hover:text-slate-200'
+                        colorMode === ck ? 'bg-ocean/25 text-ocean' : 'text-muted hover:text-ink'
                       }`}
                     >
                       {cl}
@@ -729,9 +663,9 @@ export default function App() {
                   className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                     showBands
                       ? studyMode === 'socks'
-                        ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200'
-                        : 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                      : 'border-slate-700 bg-[#0e121a] text-slate-400'
+                        ? 'border-ocean/40 bg-ocean/10 text-ocean'
+                        : 'border-brass/40 bg-brass/10 text-brass'
+                      : 'border-line bg-surface text-muted'
                   }`}
                 >
                   {studyMode === 'both' ? '95% CI Bands' : 'IQR & 95% CI'}
@@ -744,8 +678,8 @@ export default function App() {
                   onClick={() => setShowRaw2D((v) => !v)}
                   className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                     showRaw2D
-                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-                      : 'border-slate-700 bg-[#0e121a] text-slate-400'
+                      ? 'border-stone/50 bg-stone/15 text-stone'
+                      : 'border-line bg-surface text-muted'
                   }`}
                 >
                   Raw 2D Baseline
@@ -756,7 +690,7 @@ export default function App() {
                 value={poseFilter}
                 onChange={(e) => setPoseFilter(e.target.value as PoseFilter)}
                 aria-label="Filter chart dots by body pose"
-                className="rounded-lg border border-slate-700 bg-[#0e121a] px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+                className="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs text-ink focus:border-brass focus:outline-none"
               >
                 <option value="all">All Poses</option>
                 <option value="standing_upright">Standing</option>
@@ -769,7 +703,7 @@ export default function App() {
                 value={chartPosFilter}
                 onChange={(e) => setChartPosFilter(e.target.value)}
                 aria-label="Filter chart dots by position"
-                className="rounded-lg border border-slate-700 bg-[#0e121a] px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+                className="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs text-ink focus:border-brass focus:outline-none"
               >
                 <option value="all">All Positions</option>
                 {['PG', 'SG', 'SF', 'PF', 'C'].map((p) => (
@@ -781,7 +715,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-3">
+          <div className="mt-3 overflow-x-auto" tabIndex={0} aria-label="Season chart">
             <ShortsTrendChart
               seasons={seasons}
               eras={activeEras}
@@ -805,26 +739,26 @@ export default function App() {
             />
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
             <div className="flex flex-wrap items-center gap-4">
               {studyMode === 'both' ? (
                 <>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-1 w-5 rounded bg-amber-400" />
+                    <span className="h-1 w-5 rounded bg-brass" />
                     Shorts Outseam Trend (Left Axis)
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-1 w-5 rounded bg-cyan-400" />
+                    <span className="h-1 w-5 rounded bg-ocean" />
                     Sock Height Trend Above Ankle (Right Axis)
                   </span>
                   {showPlayersScatter && (
                     <>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-amber-400" />
+                        <span className="h-2 w-2 rounded-full bg-brass" />
                         Shorts Points ({summary.total_observations.toLocaleString()})
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-cyan-400" />
+                        <span className="h-2 w-2 rounded-full bg-ocean" />
                         Sock Points ({sock_summary?.total_observations.toLocaleString() ?? 0})
                       </span>
                     </>
@@ -836,15 +770,15 @@ export default function App() {
                     <span
                       className={`h-1 w-5 rounded bg-gradient-to-r ${
                         studyMode === 'socks'
-                          ? 'from-blue-400 via-cyan-400 to-violet-400'
-                          : 'from-blue-400 via-amber-400 to-emerald-400'
+                          ? 'from-ocean via-ocean to-signal'
+                          : 'from-ocean via-brass to-stone'
                       }`}
                     />
                     {studyMode === 'socks' ? '3D Tibia-Corrected Sock Trend' : '3D Pose-Corrected Shorts Trend'}
                   </span>
                   {showRaw2D && (
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-0.5 w-5 border-t-2 border-dashed border-slate-400" />
+                      <span className="h-0.5 w-5 border-t-2 border-dashed border-muted" />
                       Uncorrected Raw 2D Trend
                     </span>
                   )}
@@ -853,8 +787,8 @@ export default function App() {
                       <span
                         className={`h-2.5 w-4 rounded border ${
                           studyMode === 'socks'
-                            ? 'bg-cyan-400/25 border-cyan-400/50'
-                            : 'bg-amber-400/30 border-amber-400/50'
+                            ? 'bg-ocean/25 border-ocean/50'
+                            : 'bg-brass/30 border-brass/50'
                         }`}
                       />
                       IQR (25–75%) &amp; 95% CI
@@ -862,22 +796,22 @@ export default function App() {
                   )}
                   {colorMode === 'pose' ? (
                     <span className="inline-flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-sky-400" />Standing</span>
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />Jogging</span>
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />Crouching</span>
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-violet-400" />Jumping</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-ocean" />Standing</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-stone" />Jogging</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brass" />Crouching</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-signal" />Jumping</span>
                     </span>
                   ) : colorMode === 'position' ? (
                     <span className="inline-flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-sky-400" />PG</span>
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />SG</span>
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />SF</span>
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-400" />PF</span>
-                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-rose-400" />C</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-ocean" />PG</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-stone" />SG</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brass" />SF</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brass" />PF</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-signal" />C</span>
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-slate-400/50" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-muted/50" />
                       Individual Photos ({(studyMode === 'socks' ? sock_summary?.total_observations ?? 0 : summary.total_observations).toLocaleString()}) · Baseline bars = sample density
                     </span>
                   )}
@@ -889,8 +823,8 @@ export default function App() {
         </section>
 
         {/* ================= INTERACTIVE TIMELINE EXPLORER ================= */}
-        <section className="rounded-2xl border border-slate-800/90 bg-[#131822] p-5 sm:p-6 space-y-6">
-          <div className="space-y-3 border-b border-slate-800 pb-5">
+        <section className="rounded-lg border border-line/90 bg-paper p-5 sm:p-6 space-y-6">
+          <div className="space-y-3 border-b border-line pb-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <button
@@ -899,14 +833,10 @@ export default function App() {
                     if (selectedIdx >= seasons.length - 1) setSelectedIdx(0)
                     setIsPlaying((p) => !p)
                   }}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 font-semibold text-sm text-[#0e1116] shadow-lg transition ${
-                    studyMode === 'socks'
-                      ? 'bg-cyan-400 shadow-cyan-500/20 hover:bg-cyan-300'
-                      : 'bg-amber-400 shadow-amber-500/20 hover:bg-amber-300'
-                  }`}
+                  className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-signal"
                 >
                   {isPlaying ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 fill-current" />}
-                  {isPlaying ? 'Pause' : 'Play 81 Years'}
+                  {isPlaying ? 'Pause' : 'Play 81 seasons'}
                 </button>
 
                 <div className="flex items-center gap-1">
@@ -918,7 +848,7 @@ export default function App() {
                       setIsPlaying(false)
                       setSelectedIdx((i) => Math.max(0, i - 1))
                     }}
-                    className="rounded-lg border border-slate-700 bg-[#19202e] p-2 text-slate-200 disabled:opacity-35 hover:border-amber-400/60"
+                    className="rounded-lg border border-line bg-surface p-2 text-ink disabled:opacity-35 hover:border-brass/60"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -930,7 +860,7 @@ export default function App() {
                       setIsPlaying(false)
                       setSelectedIdx((i) => Math.min(seasons.length - 1, i + 1))
                     }}
-                    className="rounded-lg border border-slate-700 bg-[#19202e] p-2 text-slate-200 disabled:opacity-35 hover:border-amber-400/60"
+                    className="rounded-lg border border-line bg-surface p-2 text-ink disabled:opacity-35 hover:border-brass/60"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -940,7 +870,7 @@ export default function App() {
                   value={playSpeedMs}
                   onChange={(e) => setPlaySpeedMs(Number(e.target.value))}
                   aria-label="Playback speed"
-                  className="rounded-lg border border-slate-700 bg-[#19202e] px-2.5 py-2 font-mono-num text-xs text-slate-300 focus:border-amber-400 focus:outline-none"
+                  className="rounded-lg border border-line bg-surface px-2.5 py-2 font-mono-num text-xs text-ink focus:border-brass focus:outline-none"
                 >
                   <option value={700}>Slow</option>
                   <option value={420}>1× Speed</option>
@@ -951,12 +881,12 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowCvOverlays((v) => !v)}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
                   showCvOverlays
                     ? studyMode === 'socks'
-                      ? 'border-cyan-400/60 bg-cyan-400/15 text-cyan-200'
-                      : 'border-amber-400/60 bg-amber-400/15 text-amber-200'
-                    : 'border-slate-700 bg-[#19202e] text-slate-300 hover:text-white'
+                      ? 'border-ocean/60 bg-ocean/15 text-ocean'
+                      : 'border-brass/60 bg-brass/15 text-brass'
+                    : 'border-line bg-surface text-ink'
                 }`}
               >
                 <Layers className="h-4 w-4" />
@@ -993,9 +923,9 @@ export default function App() {
                       className={`rounded px-2 py-0.5 font-mono-num text-[11px] transition ${
                         isActive
                           ? studyMode === 'socks'
-                            ? 'bg-cyan-400/20 text-cyan-300 font-semibold'
-                            : 'bg-amber-400/20 text-amber-300 font-semibold'
-                          : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                            ? 'bg-ocean/20 text-ocean font-semibold'
+                            : 'bg-brass/20 text-brass font-semibold'
+                          : 'text-muted hover:bg-line hover:text-ink'
                       }`}
                     >
                       {yr}
@@ -1008,38 +938,38 @@ export default function App() {
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-[295px_1fr]">
             {/* Left Sticky Column: Live Animated Dual-Garment Silhouette */}
-            <div className="xl:sticky xl:top-14 xl:self-start flex flex-col justify-between rounded-xl border border-slate-800 bg-[#0f141d] p-4">
+            <div className="xl:sticky xl:top-14 xl:self-start flex flex-col justify-between rounded-lg border border-line bg-surface p-4">
               <div>
                 <div className="flex items-center justify-between">
                   <span
                     className="rounded-full px-2.5 py-0.5 font-mono-num text-[10px] font-semibold uppercase tracking-wider"
                     style={{
-                      backgroundColor: `${currentEra?.color ?? '#f59e0b'}22`,
-                      color: currentEra?.color ?? '#f59e0b',
+                      backgroundColor: `${currentEra?.color ?? '#b58a43'}22`,
+                      color: currentEra?.color ?? '#b58a43',
                     }}
                   >
                     {currentEra?.short_name}
                   </span>
                   {currentSeason.in_progress && (
-                    <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-mono-num text-[10px] text-emerald-300">
+                    <span className="rounded bg-stone/20 px-2 py-0.5 font-mono-num text-[10px] text-stone">
                       IN PROGRESS
                     </span>
                   )}
                 </div>
 
                 <div className="mt-2 flex items-baseline justify-between gap-2">
-                  <h3 className="font-display text-4xl font-extrabold tracking-tight text-white">
+                  <h3 className="font-display text-4xl font-extrabold tracking-tight text-ink">
                     {currentSeason.season}
                   </h3>
                   <div className="text-right font-mono-num leading-tight">
-                    <div className="text-sm font-bold text-amber-300">{fmtLen(silhouetteOutseam)} shorts</div>
+                    <div className="text-sm font-bold text-brass">{fmtLen(silhouetteOutseam)} shorts</div>
                     {silhouetteSock !== null && (
-                      <div className="text-sm font-bold text-cyan-300">{fmtLen(silhouetteSock)} sock</div>
+                      <div className="text-sm font-bold text-ocean">{fmtLen(silhouetteSock)} sock</div>
                     )}
                   </div>
                 </div>
 
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{currentEra?.summary}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted">{currentEra?.summary}</p>
               </div>
 
               <div className="my-3">
@@ -1054,7 +984,7 @@ export default function App() {
                   unit={unit}
                   shortestIn={summary.shortest_season.trend_in}
                   longestIn={summary.longest_season.trend_in}
-                  eraColor={eras.find((e) => e.id === currentSeason.era_id)?.color ?? '#f59e0b'}
+                  eraColor={eras.find((e) => e.id === currentSeason.era_id)?.color ?? '#b58a43'}
                   emphasize={studyMode}
                 />
               </div>
@@ -1063,45 +993,45 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setFocusedPlayerId(null)}
-                  className="w-full rounded-lg border border-amber-500/40 bg-amber-500/10 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+                  className="w-full rounded-lg border border-brass/40 bg-brass/10 py-1.5 text-xs font-medium text-brass hover:bg-brass/20"
                 >
                   Reset to {currentSeason.season} Season Mean
                 </button>
               ) : (
                 <div className="space-y-2">
-                  <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-slate-800/90 bg-[#141a26] p-2 text-center font-mono-num">
+                  <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-line/90 bg-surface p-2 text-center font-mono-num">
                     <div>
-                      <div className="text-[10px] text-slate-400">{studyMode === 'socks' ? 'SOCK ± CI' : 'SHORTS ± CI'}</div>
-                      <div className={`text-xs font-bold ${studyMode === 'socks' ? 'text-cyan-300' : 'text-white'}`}>
+                      <div className="text-[10px] text-muted">{studyMode === 'socks' ? 'SOCK ± CI' : 'SHORTS ± CI'}</div>
+                      <div className={`text-xs font-bold ${studyMode === 'socks' ? 'text-ocean' : 'text-ink'}`}>
                         {studyMode === 'socks' && currentSeason.sock ? fmtLen(currentSeason.sock.mean_in) : fmtLen(currentSeason.mean_in)}
                       </div>
-                      <div className="text-[9.5px] text-slate-400">
+                      <div className="text-[9.5px] text-muted">
                         ±{fmtLen(studyMode === 'socks' ? sockCiHalfIn : ciHalfIn)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-400">IQR</div>
-                      <div className={`text-xs font-bold ${studyMode === 'socks' ? 'text-cyan-300' : 'text-amber-300'}`}>
+                      <div className="text-[10px] text-muted">IQR</div>
+                      <div className={`text-xs font-bold ${studyMode === 'socks' ? 'text-ocean' : 'text-brass'}`}>
                         {studyMode === 'socks' && currentSeason.sock ? fmtLen(currentSeason.sock.q25_in) : fmtLen(currentSeason.q25_in)}
                       </div>
-                      <div className="text-[9.5px] text-slate-400">
+                      <div className="text-[9.5px] text-muted">
                         to {studyMode === 'socks' && currentSeason.sock ? fmtLen(currentSeason.sock.q75_in) : fmtLen(currentSeason.q75_in)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-400">{studyMode === 'socks' ? 'STYLE' : 'LEAGUE'}</div>
+                      <div className="text-[10px] text-muted">{studyMode === 'socks' ? 'STYLE' : 'LEAGUE'}</div>
                       {studyMode === 'socks' && currentSeason.sock ? (
                         <>
-                          <div className="text-xs font-bold text-amber-300">{currentSeason.sock.stripes_pct.toFixed(0)}% str</div>
-                          <div className="text-[9.5px] text-violet-300">{currentSeason.sock.tights_pct.toFixed(0)}% tights</div>
+                          <div className="text-xs font-bold text-brass">{currentSeason.sock.stripes_pct.toFixed(0)}% str</div>
+                          <div className="text-[9.5px] text-signal">{currentSeason.sock.tights_pct.toFixed(0)}% tights</div>
                         </>
                       ) : (
                         <>
-                          <div className="text-xs font-bold text-sky-300">
+                          <div className="text-xs font-bold text-ocean">
                             {currentSeason.n_unique_players}
                             {currentSeason.roster_total_players ? `/${currentSeason.roster_total_players}` : ''}
                           </div>
-                          <div className="text-[9.5px] text-slate-400">
+                          <div className="text-[9.5px] text-muted">
                             {currentSeason.coverage_pct !== undefined ? `${currentSeason.coverage_pct}% roster` : `${currentSeason.n_players} photos`}
                           </div>
                         </>
@@ -1117,7 +1047,7 @@ export default function App() {
               <div className="mb-3 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="font-display text-2xl font-bold tracking-wide text-white">
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-ink">
                       {currentSeason.season} Verified Cohort ({currentSeason.n_players} shorts ·{' '}
                       {currentSeason.sock?.n_obs ?? 0} socks · {currentSeason.n_unique_players}
                       {currentSeason.roster_total_players
@@ -1125,15 +1055,15 @@ export default function App() {
                         : ' players'}
                       )
                     </h3>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-400">
-                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted">
+                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-stone" />
                       <span>
                         Showing{' '}
-                        <strong className="text-emerald-300">
+                        <strong className="text-stone">
                           {licensedSeasonPlayers.length} licensed CC/Public Domain{' '}
                           {licensedSeasonPlayers.length === 1 ? 'photo' : 'photos'}
                         </strong>{' '}
-                        (all <strong className="text-slate-200">{currentSeason.n_players}</strong> measured players are
+                        (all <strong className="text-ink">{currentSeason.n_players}</strong> measured players are
                         plotted in charts &amp; stats; unlicensed editorial photos are omitted)
                       </span>
                     </p>
@@ -1141,7 +1071,7 @@ export default function App() {
 
                   <div className="flex flex-wrap items-center gap-1.5">
                     <div className="relative">
-                      <Search className="pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-slate-400" />
+                      <Search className="pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-muted" />
                       <input
                         type="text"
                         value={cohortSearch}
@@ -1150,7 +1080,7 @@ export default function App() {
                           setVisibleLimit(25)
                         }}
                         placeholder="Find player or team..."
-                        className="w-40 rounded-lg border border-slate-700 bg-[#0f141d] py-1 pl-7 pr-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                        className="w-40 rounded-lg border border-line bg-surface py-1 pl-7 pr-2 text-xs text-ink placeholder:text-muted focus:border-brass focus:outline-none"
                       />
                     </div>
                     <select
@@ -1160,7 +1090,7 @@ export default function App() {
                         setVisibleLimit(25)
                       }}
                       aria-label="Filter season cohort by position"
-                      className="rounded-lg border border-slate-700 bg-[#0f141d] px-2 py-1 font-mono-num text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+                      className="rounded-lg border border-line bg-surface px-2 py-1 font-mono-num text-xs text-ink focus:border-brass focus:outline-none"
                     >
                       <option value="all">All Pos</option>
                       {['PG', 'SG', 'SF', 'PF', 'C'].map((p) => (
@@ -1171,7 +1101,7 @@ export default function App() {
                       value={cohortSort}
                       onChange={(e) => setCohortSort(e.target.value as CohortSort)}
                       aria-label="Sort season cohort"
-                      className="rounded-lg border border-slate-700 bg-[#0f141d] px-2 py-1 font-mono-num text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+                      className="rounded-lg border border-line bg-surface px-2 py-1 font-mono-num text-xs text-ink focus:border-brass focus:outline-none"
                     >
                       <option value="mp">Sort: Minutes</option>
                       <option value="tallest_sock">Sort: Tallest Socks</option>
@@ -1206,9 +1136,9 @@ export default function App() {
                       className={`rounded-lg border px-2.5 py-1 transition ${
                         galleryTab === tKey
                           ? tKey === 'has_sock'
-                            ? 'border-cyan-400/60 bg-cyan-400/15 text-cyan-200'
-                            : 'border-amber-400/60 bg-amber-400/15 text-amber-200'
-                          : 'border-slate-800 bg-[#0f141d] text-slate-400 hover:text-slate-200'
+                            ? 'border-ocean/60 bg-ocean/15 text-ocean'
+                            : 'border-brass/60 bg-brass/15 text-brass'
+                          : 'border-line bg-surface text-muted hover:text-ink'
                       }`}
                     >
                       {tLabel}
@@ -1218,25 +1148,25 @@ export default function App() {
               </div>
 
               {loadingSeason ? (
-                <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-10 text-center font-mono-num text-xs text-slate-400">
+                <div className="rounded-lg border border-line bg-surface p-10 text-center font-mono-num text-xs text-muted">
                   Loading {currentSeason.season} cohort...
                 </div>
               ) : galleryTab === 'grouped' ? (
                 <>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {groupedPlayers.slice(0, visibleLimit).map((g) => (
-                      <div key={g.name} className="rounded-xl border border-slate-800 bg-[#141923] p-3 space-y-2.5">
+                      <div key={g.name} className="rounded-lg border border-line bg-surface p-3 space-y-2.5">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <div className="font-display text-lg font-bold text-white leading-tight">{g.name}</div>
-                            <div className="text-[11px] text-slate-400">
+                            <div className="font-display text-lg font-bold text-ink leading-tight">{g.name}</div>
+                            <div className="text-[11px] text-muted">
                               {g.samples[0].pos ? `${g.samples[0].pos} · ` : ''}
                               {g.samples[0].height_display} · {g.samples[0].team || 'NBA'}
                             </div>
                           </div>
                           <div className="text-right font-mono-num">
-                            <div className="text-sm font-bold text-amber-300">{fmtLen(g.meanIn)}</div>
-                            <div className="text-[10px] text-slate-400 flex items-center justify-end gap-1">
+                            <div className="text-sm font-bold text-brass">{fmtLen(g.meanIn)}</div>
+                            <div className="text-[10px] text-muted flex items-center justify-end gap-1">
                               <Users className="h-3 w-3" /> {g.samples.length} {g.samples.length === 1 ? 'photo' : 'photos'}
                             </div>
                           </div>
@@ -1250,7 +1180,7 @@ export default function App() {
                                 key={p.id}
                                 type="button"
                                 onClick={() => setModalPlayer(p)}
-                                className="group relative overflow-hidden rounded-lg border border-slate-800 bg-[#0c1018] text-left hover:border-amber-400/60"
+                                className="group relative overflow-hidden rounded-lg border border-line bg-surface text-left hover:border-brass/60"
                               >
                                 <img
                                   src={src}
@@ -1264,8 +1194,8 @@ export default function App() {
                                   className="h-24 w-full object-cover object-top"
                                 />
                                 <div className="p-1 font-mono-num text-[9.5px]">
-                                  <div className="font-bold text-amber-300">{fmtLen(p.outseam_in)}</div>
-                                  {p.sock && <div className="font-bold text-cyan-300">{fmtLen(p.sock.sock_height_in)} sk</div>}
+                                  <div className="font-bold text-brass">{fmtLen(p.outseam_in)}</div>
+                                  {p.sock && <div className="font-bold text-ocean">{fmtLen(p.sock.sock_height_in)} sk</div>}
                                 </div>
                               </button>
                             )
@@ -1278,20 +1208,20 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setVisibleLimit((v) => v + 30)}
-                      className="mt-4 self-center rounded-xl border border-slate-700 bg-[#18202e] px-5 py-2 font-mono-num text-xs font-semibold text-amber-300 hover:border-amber-400"
+                      className="mt-4 self-center rounded-lg border border-line bg-surface px-5 py-2 font-mono-num text-xs font-semibold text-brass hover:border-brass"
                     >
                       Show More Players ({groupedPlayers.length - visibleLimit} remaining)
                     </button>
                   )}
                 </>
               ) : licensedSeasonPlayers.length === 0 ? (
-                <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-5 space-y-4">
-                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <div className="rounded-lg border border-line bg-surface p-5 space-y-4">
+                  <div className="flex items-start gap-2.5 text-xs text-ink">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-stone" />
                     <p className="leading-relaxed">
-                      <strong className="text-white">No open-licensed CC / Public Domain photos</strong> are available
-                      to display for <strong className="text-amber-300">{currentSeason.season}</strong>. All{' '}
-                      <strong className="text-white">{currentSeason.n_players}</strong> measured players (
+                      <strong className="text-ink">No open-licensed CC / Public Domain photos</strong> are available
+                      to display for <strong className="text-brass">{currentSeason.season}</strong>. All{' '}
+                      <strong className="text-ink">{currentSeason.n_players}</strong> measured players (
                       {currentSeason.sock?.n_obs ?? 0} with socks) remain included in every chart, trendline, and
                       table — click any measured player below to animate their exact shorts &amp; socks on the
                       silhouette.
@@ -1307,18 +1237,18 @@ export default function App() {
                           onClick={() => setFocusedPlayerId((prev) => (prev === p.id ? null : p.id))}
                           className={`rounded-lg border p-2.5 text-left transition ${
                             active
-                              ? 'border-amber-400/70 bg-amber-500/10'
-                              : 'border-slate-800 bg-[#141a26] hover:border-slate-600'
+                              ? 'border-brass/70 bg-brass/10'
+                              : 'border-line bg-surface hover:border-stone'
                           }`}
                         >
-                          <div className="truncate font-display text-base font-bold text-white">{p.player_name}</div>
-                          <div className="truncate font-mono-num text-[10px] text-slate-400">
+                          <div className="truncate font-display text-base font-bold text-ink">{p.player_name}</div>
+                          <div className="truncate font-mono-num text-[10px] text-muted">
                             {p.pos ? `${p.pos} · ` : ''}
                             {p.height_display} · {p.team || 'NBA'}
                           </div>
                           <div className="mt-1.5 flex items-center justify-between font-mono-num text-[11px]">
-                            <span className="font-bold text-amber-300">{fmtLen(p.outseam_in)}</span>
-                            <span className="font-semibold text-cyan-300">
+                            <span className="font-bold text-brass">{fmtLen(p.outseam_in)}</span>
+                            <span className="font-semibold text-ocean">
                               {p.sock ? `${fmtLen(p.sock.sock_height_in)} sk` : '—'}
                             </span>
                           </div>
@@ -1331,7 +1261,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setVisibleLimit((v) => v + 24)}
-                        className="rounded-xl border border-slate-700 bg-[#18202e] px-4 py-1.5 font-mono-num text-xs font-semibold text-amber-300 hover:border-amber-400"
+                        className="rounded-lg border border-line bg-surface px-4 py-1.5 font-mono-num text-xs font-semibold text-brass hover:border-brass"
                       >
                         Show More Measured Players ({filteredAllMeasuredPlayers.length - visibleLimit} remaining)
                       </button>
@@ -1339,7 +1269,7 @@ export default function App() {
                   )}
                 </div>
               ) : visibleCards.length === 0 ? (
-                <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-8 text-center text-xs text-slate-400">
+                <div className="rounded-lg border border-line bg-surface p-8 text-center text-xs text-muted">
                   No licensed CC/Public Domain photos in {currentSeason.season} match these filters.
                 </div>
               ) : (
@@ -1363,14 +1293,14 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setVisibleLimit((v) => v + 25)}
-                        className="rounded-xl border border-slate-700 bg-[#18202e] px-5 py-2 font-mono-num text-xs font-semibold text-amber-300 hover:border-amber-400"
+                        className="rounded-lg border border-line bg-surface px-5 py-2 font-mono-num text-xs font-semibold text-brass hover:border-brass"
                       >
                         Show 25 More ({visibleCards.length - visibleLimit} remaining)
                       </button>
                       <button
                         type="button"
                         onClick={() => setVisibleLimit(visibleCards.length)}
-                        className="rounded-xl border border-slate-800 bg-[#0f141d] px-4 py-2 font-mono-num text-xs text-slate-300 hover:border-slate-600"
+                        className="rounded-lg border border-line bg-surface px-4 py-2 font-mono-num text-xs text-ink hover:border-stone"
                       >
                         Show All {visibleCards.length}
                       </button>
@@ -1439,24 +1369,24 @@ export default function App() {
         />
 
         {/* ================= FOOTER ================= */}
-        <footer className="flex flex-col gap-3 border-t border-slate-800/90 pt-6 pb-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <footer className="flex flex-col gap-3 border-t border-line/90 pt-6 pb-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p className="text-slate-300">
-              NBA Shorts vs. Socks (1946–2027) · Measured locally on Apple Silicon with Gemini Neon &amp; open-weight vision models.
+            <p className="text-ink">
+              NBA Shorts &amp; Socks (1946–2027) · Measured locally on Apple Silicon with Gemini Neon &amp; open-weight vision models.
             </p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-muted">
               Displayed player photos are strictly Creative Commons &amp; Public Domain works from Wikimedia Commons and Flickr; click any license badge for full attribution. Official NBA heights &amp; rosters via Basketball-Reference.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 shrink-0 font-mono-num text-[11px]">
-            <a href="https://www.todd.sh" className="text-slate-300 transition hover:text-amber-300">
+            <a href="https://www.todd.sh" className="text-ink transition hover:text-brass">
               ← todd.sh
             </a>
             <a
               href={GITHUB_WRITEUP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-slate-300 transition hover:text-amber-300"
+              className="inline-flex items-center gap-1 text-ink transition hover:text-brass"
             >
               Writeup <ExternalLink className="h-3 w-3" />
             </a>
@@ -1464,7 +1394,7 @@ export default function App() {
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-slate-300 transition hover:text-amber-300"
+              className="inline-flex items-center gap-1 text-ink transition hover:text-brass"
             >
               GitHub <ExternalLink className="h-3 w-3" />
             </a>
@@ -1479,18 +1409,18 @@ export default function App() {
           onClick={() => setModalPlayer(null)}
         >
           <div
-            className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-700 bg-[#131822] shadow-2xl md:grid-cols-[1.2fr_1fr]"
+            className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-hidden rounded-lg border border-line bg-paper shadow-sm md:grid-cols-[1.2fr_1fr]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setModalPlayer(null)}
-              className="absolute right-3 top-3 z-10 rounded-full bg-[#0e1116]/80 p-1.5 text-slate-300 hover:text-white"
+              className="absolute right-3 top-3 z-10 rounded-full bg-paper/80 p-1.5 text-ink"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center justify-center bg-[#090c11] p-4">
+            <div className="flex items-center justify-center bg-surface p-4">
               <div
                 className="relative max-h-[75vh] max-w-full"
                 style={{
@@ -1520,57 +1450,57 @@ export default function App() {
 
             <div className="flex flex-col justify-between overflow-y-auto p-6 space-y-4">
               <div>
-                <div className="font-mono-num text-xs text-amber-400">
+                <div className="font-mono-num text-xs text-brass">
                   {modalPlayer.season} NBA SEASON {modalPlayer.pos ? `· ${modalPlayer.pos}` : ''}
                 </div>
-                <h3 className="mt-1 font-display text-3xl font-bold text-white">{modalPlayer.player_name}</h3>
-                <p className="text-sm text-slate-400">
+                <h3 className="mt-1 font-display text-3xl font-bold text-ink">{modalPlayer.player_name}</h3>
+                <p className="text-sm text-muted">
                   {modalPlayer.team || 'NBA'}
                   {modalPlayer.games ? ` · ${modalPlayer.games}G / ${modalPlayer.mp} MP` : ''}
                   {modalPlayer.honors.length ? ` · ${modalPlayer.honors.join(', ')}` : ''}
                 </p>
 
                 <div className="mt-4 grid grid-cols-3 gap-2 font-mono-num">
-                  <div className="rounded-lg border border-slate-800 bg-[#0e131b] p-2.5">
-                    <div className="text-[9.5px] text-slate-400">HEIGHT</div>
-                    <div className="mt-0.5 text-lg font-bold text-white">{modalPlayer.height_display}</div>
-                    <div className="text-[10px] text-slate-400">{modalPlayer.height_in}&quot;</div>
+                  <div className="rounded-lg border border-line bg-surface p-2.5">
+                    <div className="text-[9.5px] text-muted">HEIGHT</div>
+                    <div className="mt-0.5 text-lg font-bold text-ink">{modalPlayer.height_display}</div>
+                    <div className="text-[10px] text-muted">{modalPlayer.height_in}&quot;</div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5">
-                    <div className="text-[9.5px] text-amber-300/80">SHORTS 3D</div>
-                    <div className="mt-0.5 text-lg font-bold text-amber-300">{fmtLen(modalPlayer.outseam_in)}</div>
-                    <div className="text-[10px] text-amber-200/80">{modalPlayer.pct_height.toFixed(1)}% H</div>
+                  <div className="rounded-lg border border-brass/40 bg-brass/10 p-2.5">
+                    <div className="text-[9.5px] text-brass/80">SHORTS 3D</div>
+                    <div className="mt-0.5 text-lg font-bold text-brass">{fmtLen(modalPlayer.outseam_in)}</div>
+                    <div className="text-[10px] text-brass/80">{modalPlayer.pct_height.toFixed(1)}% H</div>
                   </div>
-                  <div className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-2.5">
-                    <div className="text-[9.5px] text-cyan-300/80">SOCK 3D</div>
-                    <div className="mt-0.5 text-lg font-bold text-cyan-300">
+                  <div className="rounded-lg border border-ocean/40 bg-ocean/10 p-2.5">
+                    <div className="text-[9.5px] text-ocean/80">SOCK 3D</div>
+                    <div className="mt-0.5 text-lg font-bold text-ocean">
                       {modalPlayer.sock ? fmtLen(modalPlayer.sock.sock_height_in) : 'N/A'}
                     </div>
-                    <div className="text-[10px] text-cyan-200/80">
+                    <div className="text-[10px] text-ocean/80">
                       {modalPlayer.sock ? `${modalPlayer.sock.pct_shin.toFixed(0)}% shin` : 'not visible'}
                     </div>
                   </div>
                 </div>
 
-                <dl className="mt-4 space-y-2 text-xs border-t border-slate-800 pt-4">
+                <dl className="mt-4 space-y-2 text-xs border-t border-line pt-4">
                   <div className="flex justify-between">
-                    <dt className="text-slate-400">Shorts 3D Thigh Pitch / Adj.</dt>
-                    <dd className="font-mono-num text-amber-300">
+                    <dt className="text-muted">Shorts 3D Thigh Pitch / Adj.</dt>
+                    <dd className="font-mono-num text-brass">
                       {modalPlayer.thigh_pitch_deg !== null ? `${modalPlayer.thigh_pitch_deg.toFixed(1)}°` : '2D'} ·{' '}
                       {modalPlayer.pose_correction_in >= 0 ? '+' : ''}
                       {fmtLen(modalPlayer.pose_correction_in)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-slate-400">3D Knee Flexion / Crouch</dt>
-                    <dd className="font-mono-num text-slate-200">
+                    <dt className="text-muted">3D Knee Flexion / Crouch</dt>
+                    <dd className="font-mono-num text-ink">
                       {modalPlayer.knee_angle_deg !== null ? `${modalPlayer.knee_angle_deg.toFixed(0)}° knee` : '—'}
                       {modalPlayer.crouch_ratio_3d !== null ? ` · ${(modalPlayer.crouch_ratio_3d * 100).toFixed(0)}% upright` : ''}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-slate-400">Shorts Hem vs. Knee</dt>
-                    <dd className="font-mono-num text-slate-200">
+                    <dt className="text-muted">Shorts Hem vs. Knee</dt>
+                    <dd className="font-mono-num text-ink">
                       {modalPlayer.hem_to_knee_in !== null
                         ? `${modalPlayer.hem_to_knee_in > 0 ? '+' : ''}${fmtLen(modalPlayer.hem_to_knee_in)}`
                         : modalPlayer.hem_vs_knee_vlm || '—'}
@@ -1579,23 +1509,23 @@ export default function App() {
 
                   {modalPlayer.sock && (
                     <>
-                      <div className="border-t border-slate-800/80 pt-2 flex justify-between">
-                        <dt className="text-cyan-300/90">Sock 3D Tibia Pitch / Legs</dt>
-                        <dd className="font-mono-num text-cyan-300">
+                      <div className="border-t border-line/80 pt-2 flex justify-between">
+                        <dt className="text-ocean/90">Sock 3D Tibia Pitch / Legs</dt>
+                        <dd className="font-mono-num text-ocean">
                           {modalPlayer.sock.tibia_pitch_deg !== null ? `${modalPlayer.sock.tibia_pitch_deg.toFixed(1)}°` : '2D ratio'} ·{' '}
                           {modalPlayer.sock.legs_used} leg{modalPlayer.sock.legs_used === 'both' ? 's' : ''}
                         </dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-slate-400">Sock Visible Above Shoe</dt>
-                        <dd className="font-mono-num text-slate-200">
+                        <dt className="text-muted">Sock Visible Above Shoe</dt>
+                        <dd className="font-mono-num text-ink">
                           {modalPlayer.sock.above_shoe_in !== null ? fmtLen(modalPlayer.sock.above_shoe_in) : '—'} · SAM{' '}
                           {(modalPlayer.sock.sock_score * 100).toFixed(0)}%
                         </dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-slate-400">Sock Style / Lower-Leg Gear</dt>
-                        <dd className="font-mono-num text-slate-200">
+                        <dt className="text-muted">Sock Style / Lower-Leg Gear</dt>
+                        <dd className="font-mono-num text-ink">
                           {modalPlayer.sock.vlm_style.replace(/_/g, ' ')}
                           {modalPlayer.sock.has_stripes ? ' · Striped' : ''}
                           {modalPlayer.sock.wearing_tights ? ' · Tights' : ''}
@@ -1604,16 +1534,16 @@ export default function App() {
                     </>
                   )}
 
-                  <div className="border-t border-slate-800/80 pt-2 flex justify-between">
-                    <dt className="text-slate-400">Body Pose &amp; Framing</dt>
-                    <dd className="font-mono-num text-slate-200">
+                  <div className="border-t border-line/80 pt-2 flex justify-between">
+                    <dt className="text-muted">Body Pose &amp; Framing</dt>
+                    <dd className="font-mono-num text-ink">
                       {modalPlayer.pose.replace(/_/g, ' ')} · {modalPlayer.body_visibility.replace(/_/g, ' ')}
                     </dd>
                   </div>
                   {modalPlayer.license && (
                     <div className="flex justify-between gap-4">
-                      <dt className="text-slate-400 shrink-0">Photo License</dt>
-                      <dd className="font-mono-num text-right text-emerald-300" title={modalPlayer.license}>
+                      <dt className="text-muted shrink-0">Photo License</dt>
+                      <dd className="font-mono-num text-right text-stone" title={modalPlayer.license}>
                         {formatLicenseBadge(modalPlayer.license)}
                         {modalPlayer.license.startsWith('Flickr') ? ` (${modalPlayer.license})` : ''}
                       </dd>
@@ -1621,8 +1551,8 @@ export default function App() {
                   )}
                   {modalPlayer.artist && (
                     <div className="flex justify-between gap-4">
-                      <dt className="text-slate-400 shrink-0">Author / Credit</dt>
-                      <dd className="truncate text-right text-slate-300" title={modalPlayer.artist}>
+                      <dt className="text-muted shrink-0">Author / Credit</dt>
+                      <dd className="truncate text-right text-ink" title={modalPlayer.artist}>
                         {modalPlayer.artist}
                       </dd>
                     </div>
@@ -1630,13 +1560,13 @@ export default function App() {
                 </dl>
               </div>
 
-              <div className="flex items-center justify-between gap-2 border-t border-slate-800 pt-3">
+              <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
                 <button
                   type="button"
                   onClick={() => setShowCvOverlays((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#1a2231] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-amber-400/60"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-brass/60"
                 >
-                  <Ruler className="h-3.5 w-3.5 text-amber-400" />
+                  <Ruler className="h-3.5 w-3.5 text-brass" />
                   {showCvOverlays ? 'Hide' : 'Show'} CV Overlays
                 </button>
                 {modalPlayer.source_url && (
@@ -1644,7 +1574,7 @@ export default function App() {
                     href={modalPlayer.source_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-stone hover:underline"
                   >
                     <Sparkles className="h-3.5 w-3.5" /> View on {sourcePlatformName(modalPlayer.source_url)}{' '}
                     <ExternalLink className="h-3 w-3" />

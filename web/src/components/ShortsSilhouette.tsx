@@ -115,7 +115,7 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
           </linearGradient>
           <linearGradient id={`sockGrad-${season}-${compact ? 'c' : 'f'}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#e2f8ff" stopOpacity="0.96" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="#567d93" stopOpacity="0.88" />
           </linearGradient>
         </defs>
 
@@ -125,25 +125,25 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
         {/* Ghost era benchmarks on left side */}
         {emphasize !== 'socks' && (
           <g opacity="0.6">
-            <line x1="22" y1={shortestHemY} x2="72" y2={shortestHemY} stroke="#60a5fa" strokeWidth="1" strokeDasharray="2 3" />
-            <text x="18" y={shortestHemY + 3} textAnchor="end" className="fill-blue-400 text-[8.5px] font-mono-num">
+            <line x1="22" y1={shortestHemY} x2="72" y2={shortestHemY} stroke="#7397a9" strokeWidth="1" strokeDasharray="2 3" />
+            <text x="18" y={shortestHemY + 3} textAnchor="end" className="fill-ocean text-[8.5px] font-mono-num">
               MIN
             </text>
-            <line x1="22" y1={longestHemY} x2="72" y2={longestHemY} stroke="#f87171" strokeWidth="1" strokeDasharray="2 3" />
-            <text x="18" y={longestHemY + 3} textAnchor="end" className="fill-red-400 text-[8.5px] font-mono-num">
+            <line x1="22" y1={longestHemY} x2="72" y2={longestHemY} stroke="#b64832" strokeWidth="1" strokeDasharray="2 3" />
+            <text x="18" y={longestHemY + 3} textAnchor="end" className="fill-signal text-[8.5px] font-mono-num">
               MAX
             </text>
           </g>
         )}
 
         {/* Anatomical Knee Reference Line */}
-        <line x1="44" y1={kneeY} x2="210" y2={kneeY} stroke="#94a3b8" strokeWidth="1" strokeDasharray="4 3" opacity="0.55" />
-        <text x="214" y={kneeY + 3} className="fill-slate-400 text-[9px] font-mono-num uppercase tracking-wider">
+        <line x1="44" y1={kneeY} x2="210" y2={kneeY} stroke="#8d887e" strokeWidth="1" strokeDasharray="4 3" opacity="0.55" />
+        <text x="214" y={kneeY + 3} className="fill-muted text-[9px] font-mono-num uppercase tracking-wider">
           Knee
         </text>
 
         {/* --- Anatomical Human Figure --- */}
-        <g fill="#262d3d" stroke="#475569" strokeWidth="1.2">
+        <g fill="#262d3d" stroke="#8d887e" strokeWidth="1.2">
           <ellipse cx={cx} cy={(headTopY + chinY) / 2 - 1} rx="14.5" ry="18.5" />
           <rect x={cx - 6.5} y={chinY - 2} width="13" height={shoulderY - chinY + 4} rx="4" />
           <path
@@ -167,7 +167,7 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
             <path
               d={`M ${cx - sockOuter} ${sockCuffY} L ${cx - sockInner} ${sockCuffY} L ${cx - 9} ${ankleY} L ${cx - 21} ${ankleY} Z`}
               fill={`url(#sockGrad-${season}-${compact ? 'c' : 'f'})`}
-              stroke="#22d3ee"
+              stroke="#31566b"
               strokeWidth="1.2"
               strokeLinejoin="round"
             />
@@ -175,7 +175,7 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
             <path
               d={`M ${cx + sockInner} ${sockCuffY} L ${cx + sockOuter} ${sockCuffY} L ${cx + 21} ${ankleY} L ${cx + 9} ${ankleY} Z`}
               fill={`url(#sockGrad-${season}-${compact ? 'c' : 'f'})`}
-              stroke="#22d3ee"
+              stroke="#31566b"
               strokeWidth="1.2"
               strokeLinejoin="round"
             />
@@ -183,16 +183,16 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
             {sockStriped && ankleY - sockCuffY > 14 && (
               <>
                 <line x1={cx - sockOuter + 1} y1={sockCuffY + 4} x2={cx - sockInner - 1} y2={sockCuffY + 4} stroke="#0f172a" strokeWidth="2" opacity="0.65" />
-                <line x1={cx - sockOuter + 1} y1={sockCuffY + 8.5} x2={cx - sockInner - 1} y2={sockCuffY + 8.5} stroke="#f59e0b" strokeWidth="2" opacity="0.85" />
+                <line x1={cx - sockOuter + 1} y1={sockCuffY + 8.5} x2={cx - sockInner - 1} y2={sockCuffY + 8.5} stroke="#b58a43" strokeWidth="2" opacity="0.85" />
                 <line x1={cx + sockInner + 1} y1={sockCuffY + 4} x2={cx + sockOuter - 1} y2={sockCuffY + 4} stroke="#0f172a" strokeWidth="2" opacity="0.65" />
-                <line x1={cx + sockInner + 1} y1={sockCuffY + 8.5} x2={cx + sockOuter - 1} y2={sockCuffY + 8.5} stroke="#f59e0b" strokeWidth="2" opacity="0.85" />
+                <line x1={cx + sockInner + 1} y1={sockCuffY + 8.5} x2={cx + sockOuter - 1} y2={sockCuffY + 8.5} stroke="#b58a43" strokeWidth="2" opacity="0.85" />
               </>
             )}
           </g>
         )}
 
         {/* Sneakers (drawn over sock bottom) */}
-        <g fill="#1e2430" stroke="#475569" strokeWidth="1.2">
+        <g fill="#8d887e" stroke="#8d887e" strokeWidth="1.2">
           <path
             d={`M ${cx - 22} ${ankleY - 2} L ${cx - 8} ${ankleY - 2} L ${cx - 6} ${footBottomY} L ${cx - 29} ${footBottomY} Q ${cx - 29} ${footBottomY - 8} ${cx - 22} ${ankleY - 2} Z`}
           />
@@ -204,15 +204,15 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
         {/* Jersey / Singlet */}
         <path
           d={`M ${cx - 28} ${shoulderY} L ${cx - 12} ${shoulderY} Q ${cx} ${shoulderY + 14} ${cx + 12} ${shoulderY} L ${cx + 28} ${shoulderY} L ${cx + 33} ${shoulderY + 14} Q ${cx + 25} ${shoulderY + 28} ${cx + 24} ${waistY + 2} L ${cx - 24} ${waistY + 2} Q ${cx - 25} ${shoulderY + 28} ${cx - 33} ${shoulderY + 14} Z`}
-          fill="#1b2230"
-          stroke="#64748b"
+          fill="#d4cec2"
+          stroke="#746f65"
           strokeWidth="1.4"
         />
         <text
           x={cx}
           y={(shoulderY + waistY) / 2 + 12}
           textAnchor="middle"
-          className="fill-slate-400/70 font-display font-bold text-[24px] select-none"
+          className="fill-muted/70 font-display font-bold text-[24px] select-none"
         >
           {String(startYear).slice(2)}
         </text>
@@ -243,13 +243,13 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
 
         {/* --- RIGHT-SIDE OUTSEAM MEASUREMENT CALIPER --- */}
         <g opacity={emphasize === 'socks' ? 0.55 : 1}>
-          <line x1={cx + waistHalfW + 5} y1={waistY} x2="188" y2={waistY} stroke="#f59e0b" strokeWidth="1.2" strokeDasharray="2 2" />
-          <line x1={cx + hemHalfW + 4} y1={hemY} x2="188" y2={hemY} stroke="#f59e0b" strokeWidth="1.4" />
-          <line x1="176" y1={waistY} x2="176" y2={hemY} stroke="#f59e0b" strokeWidth="2.4" />
-          <circle cx="176" cy={waistY} r="3" fill="#f59e0b" />
-          <circle cx="176" cy={hemY} r="3.5" fill="#f59e0b" />
-          <rect x="184" y={(waistY + hemY) / 2 - 13} width="74" height="26" rx="6" fill="#171d28" stroke="#f59e0b" strokeWidth="1.2" />
-          <text x="221" y={(waistY + hemY) / 2 + 4} textAnchor="middle" className="fill-amber-300 font-mono-num font-semibold text-[12px]">
+          <line x1={cx + waistHalfW + 5} y1={waistY} x2="188" y2={waistY} stroke="#b58a43" strokeWidth="1.2" strokeDasharray="2 2" />
+          <line x1={cx + hemHalfW + 4} y1={hemY} x2="188" y2={hemY} stroke="#b58a43" strokeWidth="1.4" />
+          <line x1="176" y1={waistY} x2="176" y2={hemY} stroke="#b58a43" strokeWidth="2.4" />
+          <circle cx="176" cy={waistY} r="3" fill="#b58a43" />
+          <circle cx="176" cy={hemY} r="3.5" fill="#b58a43" />
+          <rect x="184" y={(waistY + hemY) / 2 - 13} width="74" height="26" rx="6" fill="#f4f1ea" stroke="#b58a43" strokeWidth="1.2" />
+          <text x="221" y={(waistY + hemY) / 2 + 4} textAnchor="middle" className="fill-brass font-mono-num font-semibold text-[12px]">
             {displayLen}
           </text>
         </g>
@@ -257,11 +257,11 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
         {/* --- RIGHT-SIDE LOWER SOCK HEIGHT CALIPER --- */}
         {hasSock && displaySock && (
           <g opacity={emphasize === 'shorts' ? 0.78 : 1}>
-            <line x1={cx + sockOuter + 4} y1={sockCuffY} x2="188" y2={sockCuffY} stroke="#22d3ee" strokeWidth="1.4" />
-            <line x1={cx + 23} y1={ankleY} x2="188" y2={ankleY} stroke="#22d3ee" strokeWidth="1.2" strokeDasharray="2 2" />
-            <line x1="176" y1={sockCuffY} x2="176" y2={ankleY} stroke="#22d3ee" strokeWidth="2.4" />
-            <circle cx="176" cy={sockCuffY} r="3.5" fill="#22d3ee" />
-            <circle cx="176" cy={ankleY} r="3" fill="#22d3ee" />
+            <line x1={cx + sockOuter + 4} y1={sockCuffY} x2="188" y2={sockCuffY} stroke="#31566b" strokeWidth="1.4" />
+            <line x1={cx + 23} y1={ankleY} x2="188" y2={ankleY} stroke="#31566b" strokeWidth="1.2" strokeDasharray="2 2" />
+            <line x1="176" y1={sockCuffY} x2="176" y2={ankleY} stroke="#31566b" strokeWidth="2.4" />
+            <circle cx="176" cy={sockCuffY} r="3.5" fill="#31566b" />
+            <circle cx="176" cy={ankleY} r="3" fill="#31566b" />
             <rect
               x="184"
               y={Math.min(ankleY - 22, Math.max(kneeY + 14, (sockCuffY + ankleY) / 2 - 12))}
@@ -269,14 +269,14 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
               height="24"
               rx="6"
               fill="#0d1b24"
-              stroke="#22d3ee"
+              stroke="#31566b"
               strokeWidth="1.2"
             />
             <text
               x="221"
               y={Math.min(ankleY - 22, Math.max(kneeY + 14, (sockCuffY + ankleY) / 2 - 12)) + 16}
               textAnchor="middle"
-              className="fill-cyan-300 font-mono-num font-semibold text-[11.5px]"
+              className="fill-ocean font-mono-num font-semibold text-[11.5px]"
             >
               {displaySock}
             </text>
@@ -285,14 +285,14 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
 
         {/* Height scale indicator on far left */}
         <g opacity="0.5">
-          <line x1="36" y1={headTopY} x2="46" y2={headTopY} stroke="#94a3b8" strokeWidth="1" />
-          <line x1="41" y1={headTopY} x2="41" y2={footBottomY} stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 4" />
+          <line x1="36" y1={headTopY} x2="46" y2={headTopY} stroke="#8d887e" strokeWidth="1" />
+          <line x1="41" y1={headTopY} x2="41" y2={footBottomY} stroke="#8d887e" strokeWidth="1" strokeDasharray="2 4" />
           <text
             x="33"
             y={(headTopY + waistY) / 2}
             textAnchor="middle"
             transform={`rotate(-90 33 ${(headTopY + waistY) / 2})`}
-            className="fill-slate-400 text-[9px] font-mono-num"
+            className="fill-muted text-[9px] font-mono-num"
           >
             {Math.floor(referenceHeightIn / 12)}&apos;{Math.round(referenceHeightIn % 12)}&quot; SCALE
           </text>
@@ -301,12 +301,12 @@ export const ShortsSilhouette: React.FC<ShortsSilhouetteProps> = ({
 
       <div className="mt-1 text-center">
         <div className="flex flex-wrap items-center justify-center gap-x-2 text-xs font-mono-num font-medium">
-          <span className="text-amber-300/90">{kneeText}</span>
+          <span className="text-brass/90">{kneeText}</span>
           {hasSock && (
-            <span className="text-cyan-300/90">· Sock {pctShin.toFixed(0)}% shin</span>
+            <span className="text-ocean/90">· Sock {pctShin.toFixed(0)}% shin</span>
           )}
         </div>
-        <div className="text-[11px] text-slate-400 mt-0.5">{playerLabel}</div>
+        <div className="text-[11px] text-muted mt-0.5">{playerLabel}</div>
       </div>
     </div>
   )

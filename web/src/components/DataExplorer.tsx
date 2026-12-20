@@ -211,45 +211,45 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
   return (
     <div className="space-y-6">
       {/* Methodology Panel */}
-      <section className="rounded-2xl border border-slate-800/90 bg-[#131822] p-5 sm:p-6">
+      <section className="rounded-lg border border-line/90 bg-paper p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-emerald-400 text-xs font-mono-num uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-stone text-xs font-mono-num uppercase tracking-widest">
               <Cpu className="h-4 w-4" />
               Local AI Computer-Vision Methodology · Orchestrated by Gemini Neon
             </div>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-wide text-white">
+            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
               How Each Shorts Length ({dataset.summary.total_observations.toLocaleString()}) &amp; Sock Height (
               {(dataset.sock_summary?.total_observations ?? 0).toLocaleString()}) Was Measured
             </h2>
-            <p className="mt-1.5 max-w-3xl text-xs sm:text-sm leading-relaxed text-slate-300">
+            <p className="mt-1.5 max-w-3xl text-xs sm:text-sm leading-relaxed text-ink">
               Built end-to-end on Apple Silicon by{' '}
-              <strong className="text-white">Gemini Neon</strong> orchestrating six specialized local open-weight &amp;
+              <strong className="text-ink">Gemini Neon</strong> orchestrating six specialized local open-weight &amp;
               native vision models —{' '}
-              <strong className="text-amber-200">Google SigLIP 2</strong>,{' '}
-              <strong className="text-sky-200">Meta SAM 3.1</strong>,{' '}
-              <strong className="text-amber-200">Alibaba Qwen 4</strong>,{' '}
-              <strong className="text-sky-200">OpenMMLab RTMW3D-X</strong>,{' '}
-              <strong className="text-sky-200">USyd/JD ViTPose+ Huge</strong>, and{' '}
-              <strong className="text-emerald-200">Apple Vision 3D &amp; MLX</strong> — with zero cloud inference APIs.
+              <strong className="text-brass">Google SigLIP 2</strong>,{' '}
+              <strong className="text-ocean">Meta SAM 3.1</strong>,{' '}
+              <strong className="text-brass">Alibaba Qwen 4</strong>,{' '}
+              <strong className="text-ocean">OpenMMLab RTMW3D-X</strong>,{' '}
+              <strong className="text-ocean">USyd/JD ViTPose+ Huge</strong>, and{' '}
+              <strong className="text-stone">Apple Vision 3D &amp; MLX</strong> — with zero cloud inference APIs.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex max-w-full flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setShowWriteup((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0f141d] px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-amber-400/60 hover:text-amber-200"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-brass/60 hover:text-brass"
             >
-              <BookOpen className="h-3.5 w-3.5 text-amber-400" />
-              {showWriteup ? 'Hide Writeup Summary' : 'Read Full Writeup'}
+              <BookOpen className="h-3.5 w-3.5 text-brass" />
+              {showWriteup ? 'Hide summary' : 'Show summary'}
               {showWriteup ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             </button>
             <a
               href={GITHUB_WRITEUP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-brass/40 bg-brass/15 px-3 py-2 text-xs font-semibold text-brass transition hover:bg-brass/25"
             >
               Full Writeup on GitHub
               <ExternalLink className="h-3.5 w-3.5" />
@@ -257,64 +257,64 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 text-sm text-slate-300">
-          <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-4">
-            <div className="font-mono-num text-xs font-semibold text-amber-300">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 text-sm text-ink">
+          <div className="rounded-lg border border-line bg-surface p-4">
+            <div className="font-mono-num text-xs font-semibold text-brass">
               01 · FULL CENSUS, GOOGLE SIGLIP 2 &amp; ALIBABA QWEN 4
             </div>
-            <p className="mt-2 leading-relaxed text-slate-300/90">
+            <p className="mt-2 leading-relaxed text-ink/90">
               All 26,252 NBA/BAA player-seasons (5,480 players, 100% official Basketball-Reference heights) are matched
               to historical photographs, screened at ~82 img/s by local{' '}
-              <code className="text-amber-200">Google SigLIP 2</code> (<code className="text-slate-300">so400m</code>),
-              and audited in MLX batches by <code className="text-amber-200">Alibaba Qwen 4</code> (
-              <code className="text-slate-300">35B-A3B-8bit</code>) to reject non-NBA uniforms, cropped ankles, calf
+              <code className="text-brass">Google SigLIP 2</code> (<code className="text-ink">so400m</code>),
+              and audited in MLX batches by <code className="text-brass">Alibaba Qwen 4</code> (
+              <code className="text-ink">35B-A3B-8bit</code>) to reject non-NBA uniforms, cropped ankles, calf
               sleeves, and same-color blended compression tights.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-4">
-            <div className="font-mono-num text-xs font-semibold text-sky-300">
+          <div className="rounded-lg border border-line bg-surface p-4">
+            <div className="font-mono-num text-xs font-semibold text-ocean">
               02 · META SAM 3.1 &amp; MULTI-MODEL 3D POSE ENSEMBLE
             </div>
-            <p className="mt-2 leading-relaxed text-slate-300/90">
-              Vision-cached <code className="text-sky-200">Meta SAM 3.1</code> (
-              <code className="text-slate-300">Multiplex-BF16-MLX</code>) segments pixel masks for{' '}
-              <code className="text-sky-200">&quot;basketball shorts&quot;</code>,{' '}
-              <code className="text-sky-200">&quot;sock&quot;</code>, and{' '}
-              <code className="text-sky-200">&quot;shoe&quot;</code> (with Voronoi two-leg separation and ankle
-              anchoring), while <code className="text-sky-200">USyd/JD ViTPose+ Huge</code> +{' '}
-              <code className="text-sky-200">OpenMMLab RTMW3D-X</code> +{' '}
-              <code className="text-sky-200">Apple Vision 3D</code> extract sub-pixel joints, thigh pitch, tibia pitch,
+            <p className="mt-2 leading-relaxed text-ink/90">
+              Vision-cached <code className="text-ocean">Meta SAM 3.1</code> (
+              <code className="text-ink">Multiplex-BF16-MLX</code>) segments pixel masks for{' '}
+              <code className="text-ocean">&quot;basketball shorts&quot;</code>,{' '}
+              <code className="text-ocean">&quot;sock&quot;</code>, and{' '}
+              <code className="text-ocean">&quot;shoe&quot;</code> (with Voronoi two-leg separation and ankle
+              anchoring), while <code className="text-ocean">USyd/JD ViTPose+ Huge</code> +{' '}
+              <code className="text-ocean">OpenMMLab RTMW3D-X</code> +{' '}
+              <code className="text-ocean">Apple Vision 3D</code> extract sub-pixel joints, thigh pitch, tibia pitch,
               and crouch compression.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-4">
-            <div className="font-mono-num text-xs font-semibold text-emerald-300">
+          <div className="rounded-lg border border-line bg-surface p-4">
+            <div className="font-mono-num text-xs font-semibold text-stone">
               03 · 3D POSE UN-WARP &amp; RIGID TIBIA SCALING
             </div>
-            <p className="mt-2 leading-relaxed text-slate-300/90">
-              Shorts outseams are calibrated to official height on <code className="text-emerald-200">Apple MLX</code>{' '}
+            <p className="mt-2 leading-relaxed text-ink/90">
+              Shorts outseams are calibrated to official height on <code className="text-stone">Apple MLX</code>{' '}
               with raised-arms guards, occluded-thigh filtering, 3D crouch un-compression, and thigh-pitch correction.
               Sock heights blend the pitch-invariant rigid shin ratio (
-              <code className="text-emerald-200">% shin × 0.246 H</code>) with 3D tibia-pitch un-foreshortening at 100%
-              3D lock, holding cross-pose bias within <code className="text-emerald-200">±0.10&quot;</code> across all 4
+              <code className="text-stone">% shin × 0.246 H</code>) with 3D tibia-pitch un-foreshortening at 100%
+              3D lock, holding cross-pose bias within <code className="text-stone">±0.10&quot;</code> across all 4
               poses.
             </p>
           </div>
         </div>
 
         {/* Open-License Photo Transparency Note */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-950/20 px-4 py-3 text-xs text-slate-300">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stone/25 bg-stone/20 px-4 py-3 text-xs text-ink">
           <div className="flex items-start gap-2.5">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-stone" />
             <p className="leading-relaxed">
-              <strong className="text-emerald-200">Strict Open-License Photo Display:</strong> All{' '}
-              <strong className="text-white">{dataset.summary.total_observations.toLocaleString()} shorts</strong> and{' '}
-              <strong className="text-cyan-200">
+              <strong className="text-stone">Strict Open-License Photo Display:</strong> All{' '}
+              <strong className="text-ink">{dataset.summary.total_observations.toLocaleString()} shorts</strong> and{' '}
+              <strong className="text-ocean">
                 {(dataset.sock_summary?.total_observations ?? 0).toLocaleString()} sock
               </strong>{' '}
               numeric measurements across all 81 NBA seasons are preserved in every chart, trendline, and CSV export.
               Displayed photographs are strictly limited to{' '}
-              <strong className="text-emerald-200">{licensedCount.toLocaleString()} open-licensed</strong> Wikimedia
+              <strong className="text-stone">{licensedCount.toLocaleString()} open-licensed</strong> Wikimedia
               Commons &amp; Flickr Creative Commons / Public Domain images; all editorial, All Rights Reserved, and
               NC/ND photographs were measured offline and omitted from public hosting.
             </p>
@@ -323,67 +323,67 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
 
         {/* Expandable Full Writeup Summary */}
         {showWriteup && (
-          <div className="mt-4 rounded-xl border border-slate-700/80 bg-[#0e131c] p-5 space-y-4 text-sm leading-relaxed text-slate-300">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-              <h3 className="font-display text-xl font-bold tracking-wide text-white">
-                Study Writeup: 81 Seasons of NBA Shorts vs. Socks (1946–2027)
+          <div className="mt-4 rounded-lg border border-line/80 bg-surface p-5 space-y-4 text-sm leading-relaxed text-ink">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+              <h3 className="font-display text-xl font-bold tracking-tight text-ink">
+                NBA Shorts &amp; Socks methodology
               </h3>
               <a
                 href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-mono-num text-xs text-amber-300 hover:underline"
+                className="inline-flex items-center gap-1 font-mono-num text-xs text-brass hover:underline"
               >
                 github.com/toddsherman/nba-shorts-and-socks <ExternalLink className="h-3 w-3" />
               </a>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2.5">
-                <h4 className="font-mono-num text-xs font-semibold uppercase tracking-wider text-amber-300">
+                <h4 className="font-mono-num text-xs font-semibold uppercase tracking-wider text-brass">
                   1. The Great Inverse Mirror (r = −0.93)
                 </h4>
                 <p>
                   Across all 81 NBA seasons (3,698 shorts and 2,428 sock measurements spanning 1,534 unique players),
                   basketball shorts and socks move in near-exact opposition from 1965 onward (
-                  <strong className="text-white">r = −0.90 raw</strong>,{' '}
-                  <strong className="text-cyan-300">r = −0.93 smoothed</strong>). When shorts hit their all-time low in
-                  the mid-1970s (<strong className="text-amber-300">10.7&quot; trend</strong> in 1974–75), striped tube
-                  socks surged over halfway up the shin (<strong className="text-cyan-300">10.8&quot; trend</strong> in
+                  <strong className="text-ink">r = −0.90 raw</strong>,{' '}
+                  <strong className="text-ocean">r = −0.93 smoothed</strong>). When shorts hit their all-time low in
+                  the mid-1970s (<strong className="text-brass">10.7&quot; trend</strong> in 1974–75), striped tube
+                  socks surged over halfway up the shin (<strong className="text-ocean">10.8&quot; trend</strong> in
                   1978–79, 72% striped).
                 </p>
                 <p>
                   Through the Jordan, Fab Five, and Allen Iverson era, shorts stretched nearly{' '}
-                  <strong className="text-amber-300">+7.8&quot;</strong> past the knee (
-                  <strong className="text-white">18.5&quot; trend</strong> in 2004–05), while socks simultaneously fell{' '}
-                  <strong className="text-cyan-300">−6.9&quot;</strong> down to ankle cuts (
-                  <strong className="text-white">3.9&quot; trend</strong> in 1998–99). Remarkably, total leg fabric
-                  (shorts outseam + sock height) stayed tightly conserved around <strong className="text-white">~21.5–22.5&quot;</strong>{' '}
+                  <strong className="text-brass">+7.8&quot;</strong> past the knee (
+                  <strong className="text-ink">18.5&quot; trend</strong> in 2004–05), while socks simultaneously fell{' '}
+                  <strong className="text-ocean">−6.9&quot;</strong> down to ankle cuts (
+                  <strong className="text-ink">3.9&quot; trend</strong> in 1998–99). Remarkably, total leg fabric
+                  (shorts outseam + sock height) stayed tightly conserved around <strong className="text-ink">~21.5–22.5&quot;</strong>{' '}
                   across six decades.
                 </p>
               </div>
               <div className="space-y-2.5">
-                <h4 className="font-mono-num text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                <h4 className="font-mono-num text-xs font-semibold uppercase tracking-wider text-ocean">
                   2. The Modern Reversal &amp; Compression Tights
                 </h4>
                 <p>
                   After peaking in the mid-2000s, modern NBA shorts retracted nearly{' '}
-                  <strong className="text-emerald-300">−2.0&quot;</strong> back above the knee (
-                  <strong className="text-white">16.6&quot;</strong> in 2026–27), while padded Stance and Nike Elite
-                  crew socks climbed back up <strong className="text-cyan-300">+1.4&quot;</strong> to mid-calf (
-                  <strong className="text-white">5.3&quot;</strong>) alongside full-length compression tights worn by
-                  nearly half (<strong className="text-violet-300">48.5%</strong>) of players in the 2020s.
+                  <strong className="text-stone">−2.0&quot;</strong> back above the knee (
+                  <strong className="text-ink">16.6&quot;</strong> in 2026–27), while padded Stance and Nike Elite
+                  crew socks climbed back up <strong className="text-ocean">+1.4&quot;</strong> to mid-calf (
+                  <strong className="text-ink">5.3&quot;</strong>) alongside full-length compression tights worn by
+                  nearly half (<strong className="text-signal">48.5%</strong>) of players in the 2020s.
                 </p>
-                <h4 className="pt-1 font-mono-num text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                <h4 className="pt-1 font-mono-num text-xs font-semibold uppercase tracking-wider text-stone">
                   3. Orchestrated Local AI Pipeline
                 </h4>
                 <p>
-                  Every step — census ingestion, zero-shot filtering (<strong className="text-white">Google SigLIP 2</strong>
-                  ), uniform/occlusion auditing (<strong className="text-white">Alibaba Qwen 4</strong>), garment pixel
-                  masking (<strong className="text-white">Meta SAM 3.1</strong>), and 3D pose un-foreshortening (
-                  <strong className="text-white">USyd/JD ViTPose+ Huge</strong>,{' '}
-                  <strong className="text-white">OpenMMLab RTMW3D-X</strong>, and{' '}
-                  <strong className="text-white">Apple Vision 3D &amp; MLX</strong>) — was designed, debugged, and
-                  audited locally on Apple Silicon by <strong className="text-white">Gemini Neon</strong>.
+                  Every step — census ingestion, zero-shot filtering (<strong className="text-ink">Google SigLIP 2</strong>
+                  ), uniform/occlusion auditing (<strong className="text-ink">Alibaba Qwen 4</strong>), garment pixel
+                  masking (<strong className="text-ink">Meta SAM 3.1</strong>), and 3D pose un-foreshortening (
+                  <strong className="text-ink">USyd/JD ViTPose+ Huge</strong>,{' '}
+                  <strong className="text-ink">OpenMMLab RTMW3D-X</strong>, and{' '}
+                  <strong className="text-ink">Apple Vision 3D &amp; MLX</strong>) — was designed, debugged, and
+                  audited locally on Apple Silicon by <strong className="text-ink">Gemini Neon</strong>.
                 </p>
               </div>
             </div>
@@ -392,21 +392,21 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
       </section>
 
       {/* Searchable Full Data Table */}
-      <section className="rounded-2xl border border-slate-800/90 bg-[#131822] p-5 sm:p-6">
+      <section className="rounded-lg border border-line/90 bg-paper p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-sky-400 text-xs font-mono-num uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-ocean text-xs font-mono-num uppercase tracking-widest">
               <Table className="h-4 w-4" />
               Complete Measurement Ledger
             </div>
-            <h2 className="mt-1 font-display text-2xl font-bold tracking-wide text-white">
+            <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
               All {allRows.length.toLocaleString()} Verified Player-Season Measurements
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted" />
               <input
                 type="text"
                 value={query}
@@ -415,7 +415,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
                   setPage(0)
                 }}
                 placeholder="Filter player, year, team..."
-                className="w-52 rounded-lg border border-slate-700 bg-[#0f141d] py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                className="w-52 rounded-lg border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted focus:border-brass focus:outline-none"
               />
             </div>
 
@@ -427,8 +427,8 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
               }}
               className={`rounded-lg border px-2.5 py-1.5 font-mono-num text-xs transition ${
                 sockOnly
-                  ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-200'
-                  : 'border-slate-700 bg-[#0f141d] text-slate-300 hover:border-slate-500'
+                  ? 'border-ocean/60 bg-ocean/15 text-ocean'
+                  : 'border-line bg-surface text-ink hover:border-muted'
               }`}
             >
               Has Sock Data
@@ -442,8 +442,8 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
               }}
               className={`rounded-lg border px-2.5 py-1.5 font-mono-num text-xs transition ${
                 licensedOnly
-                  ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-200'
-                  : 'border-slate-700 bg-[#0f141d] text-slate-300 hover:border-slate-500'
+                  ? 'border-stone/60 bg-stone/15 text-stone'
+                  : 'border-line bg-surface text-ink hover:border-muted'
               }`}
             >
               CC/PD Photo ({licensedCount.toLocaleString()})
@@ -456,7 +456,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
                 setPage(0)
               }}
               aria-label="Filter ledger by position"
-              className="rounded-lg border border-slate-700 bg-[#0f141d] px-2.5 py-1.5 font-mono-num text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+              className="rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono-num text-xs text-ink focus:border-brass focus:outline-none"
             >
               <option value="all">All Pos</option>
               {['PG', 'SG', 'SF', 'PF', 'C'].map((p) => (
@@ -473,7 +473,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
                 setPage(0)
               }}
               aria-label="Filter ledger by decade"
-              className="rounded-lg border border-slate-700 bg-[#0f141d] px-2.5 py-1.5 font-mono-num text-xs text-slate-200 focus:border-amber-400 focus:outline-none"
+              className="rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono-num text-xs text-ink focus:border-brass focus:outline-none"
             >
               <option value="all">All Decades</option>
               {[1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
@@ -486,7 +486,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-500/25"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-brass/40 bg-brass/15 px-3 py-1.5 text-xs font-medium text-brass transition hover:bg-brass/25"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV ({filtered.length.toLocaleString()})
@@ -497,7 +497,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-[11px] font-mono-num uppercase tracking-wider text-slate-400">
+              <tr className="border-b border-line text-[11px] font-mono-num uppercase tracking-wider text-muted">
                 <th className="py-2.5 pr-3">Season</th>
                 <th className="py-2.5 pr-3">Player</th>
                 <th className="py-2.5 pr-3">Pos</th>
@@ -511,41 +511,41 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
                 <th className="py-2.5">Conf.</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-line/70">
               {visible.map((r) => (
                 <tr
                   key={r.id}
                   onClick={() => onJumpToSeason(r.season)}
-                  className="cursor-pointer transition hover:bg-slate-800/40"
+                  className="cursor-pointer transition hover:bg-line/40"
                 >
-                  <td className="py-2 pr-3 font-mono-num font-semibold text-amber-300">{r.season}</td>
-                  <td className="py-2 pr-3 font-medium text-slate-100">
+                  <td className="py-2 pr-3 font-mono-num font-semibold text-brass">{r.season}</td>
+                  <td className="py-2 pr-3 font-medium text-ink">
                     {r.player_name}
-                    {r.team && <span className="ml-1.5 text-slate-500">{r.team}</span>}
+                    {r.team && <span className="ml-1.5 text-muted">{r.team}</span>}
                   </td>
-                  <td className="py-2 pr-3 font-mono-num text-sky-300/90">{r.pos || '—'}</td>
-                  <td className="py-2 pr-3 font-mono-num text-slate-300">{r.height_display}</td>
-                  <td className="py-2 pr-3 font-mono-num font-semibold text-white">
+                  <td className="py-2 pr-3 font-mono-num text-ocean/90">{r.pos || '—'}</td>
+                  <td className="py-2 pr-3 font-mono-num text-ink">{r.height_display}</td>
+                  <td className="py-2 pr-3 font-mono-num font-semibold text-ink">
                     {unit === 'in' ? `${r.outseam_in.toFixed(1)}"` : `${r.outseam_cm.toFixed(1)} cm`}
                   </td>
-                  <td className="py-2 pr-3 font-mono-num font-semibold text-cyan-300">
+                  <td className="py-2 pr-3 font-mono-num font-semibold text-ocean">
                     {r.sock_height_in !== null && r.sock_height_in !== undefined
                       ? unit === 'in'
                         ? `${r.sock_height_in.toFixed(1)}"`
                         : `${(r.sock_height_cm ?? r.sock_height_in * 2.54).toFixed(1)} cm`
                       : '—'}
                   </td>
-                  <td className="py-2 pr-3 font-mono-num text-slate-300">
+                  <td className="py-2 pr-3 font-mono-num text-ink">
                     {r.sock_pct_shin !== null && r.sock_pct_shin !== undefined ? `${r.sock_pct_shin.toFixed(0)}%` : '—'}
                   </td>
-                  <td className="py-2 pr-3 font-mono-num text-slate-300">
+                  <td className="py-2 pr-3 font-mono-num text-ink">
                     <span className="capitalize">{r.pose.replace(/_/g, ' ').split(' ')[0]}</span>
-                    {r.thigh_pitch_deg !== null ? <span className="ml-1 text-sky-400">{r.thigh_pitch_deg.toFixed(0)}°</span> : null}
+                    {r.thigh_pitch_deg !== null ? <span className="ml-1 text-ocean">{r.thigh_pitch_deg.toFixed(0)}°</span> : null}
                   </td>
-                  <td className="py-2 pr-3 font-mono-num text-[10.5px] text-slate-400">
+                  <td className="py-2 pr-3 font-mono-num text-[10.5px] text-muted">
                     <div className="flex items-center gap-1">
-                      {r.has_stripes && <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">Striped</span>}
-                      {r.wearing_tights && <span className="rounded bg-violet-500/20 px-1.5 py-0.5 text-violet-300">Tights</span>}
+                      {r.has_stripes && <span className="rounded bg-brass/15 px-1.5 py-0.5 text-brass">Striped</span>}
+                      {r.wearing_tights && <span className="rounded bg-signal/20 px-1.5 py-0.5 text-signal">Tights</span>}
                       {!r.has_stripes && !r.wearing_tights && <span>—</span>}
                     </div>
                   </td>
@@ -562,13 +562,13 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
                           }
                         }}
                         title={`Inspect licensed photo (${r.license || 'CC/PD'})`}
-                        className="inline-flex items-center gap-1 rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-emerald-300 transition hover:border-emerald-400/70 hover:bg-emerald-500/20"
+                        className="inline-flex items-center gap-1 rounded border border-stone/35 bg-stone/10 px-2 py-0.5 text-stone transition hover:border-stone/70 hover:bg-stone/20"
                       >
                         <Camera className="h-3 w-3" />
                         <span>{formatLicenseBadge(r.license)}</span>
                       </button>
                     ) : (
-                      <span className="inline-flex items-center rounded border border-slate-800 bg-slate-900/70 px-1.5 py-0.5 text-slate-500">
+                      <span className="inline-flex items-center rounded border border-line bg-surface/70 px-1.5 py-0.5 text-muted">
                         Measured offline
                       </span>
                     )}
@@ -577,10 +577,10 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
                     <span
                       className={`rounded px-1.5 py-0.5 font-mono-num text-[10px] uppercase ${
                         r.confidence === 'high'
-                          ? 'bg-emerald-500/20 text-emerald-300'
+                          ? 'bg-stone/20 text-stone'
                           : r.confidence === 'medium'
-                            ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-slate-700/60 text-slate-300'
+                            ? 'bg-brass/20 text-brass'
+                            : 'bg-line/60 text-ink'
                       }`}
                     >
                       {r.confidence}
@@ -592,7 +592,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
           </table>
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-xs text-slate-400 font-mono-num">
+        <div className="mt-4 flex items-center justify-between text-xs text-muted font-mono-num">
           <span>
             Showing {filtered.length === 0 ? 0 : page * pageSize + 1}–{Math.min(filtered.length, (page + 1) * pageSize)} of{' '}
             {filtered.length.toLocaleString()} matching records
@@ -602,7 +602,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
               type="button"
               disabled={page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded border border-slate-700 bg-[#0f141d] px-2.5 py-1 disabled:opacity-40 hover:border-amber-400"
+              className="rounded border border-line bg-surface px-2.5 py-1 disabled:opacity-40 hover:border-brass"
             >
               Prev
             </button>
@@ -613,7 +613,7 @@ export const DataExplorer: React.FC<DataExplorerProps> = ({
               type="button"
               disabled={page + 1 >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-              className="rounded border border-slate-700 bg-[#0f141d] px-2.5 py-1 disabled:opacity-40 hover:border-amber-400"
+              className="rounded border border-line bg-surface px-2.5 py-1 disabled:opacity-40 hover:border-brass"
             >
               Next
             </button>

@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-    --todd-paper: #f4f1ea;
-    --todd-ink: #1d1c19;
-    --todd-line: #d4cec2;
-    --todd-accent: #b64832;
-  }
-  body {
-    font-family: var(--font-sans);
-    background-color: #0e1116;
-    color: #f3efe6;
-  }
+@theme {
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+  --color-paper: #f4f1ea;
+  --color-surface: #e9e4d9;
+  --color-ink: #1d1c19;
+  --color-line: #d4cec2;
+  --color-muted: #625e56;
+  --color-signal: #b64832;
+  --color-ocean: #31566b;
+  --color-brass: #805a21;
+  --color-stone: #756f64;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 /* Shared 40px sticky todd.sh return bar (project-page-design-system.md) */
@@ -28,9 +31,9 @@
   gap: 16px;
   height: 40px;
   padding: 0 20px;
-  border-bottom: 1px solid var(--todd-line);
-  background: var(--todd-paper);
-  color: var(--todd-ink);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -43,18 +46,18 @@
   display: inline-flex;
   align-items: center;
   height: 100%;
-  color: var(--todd-ink);
+  color: var(--color-ink);
   text-decoration: none;
   transition: color 180ms ease;
 }
 
 .todd-return-bar a:hover,
 .todd-return-bar a:focus-visible {
-  color: var(--todd-accent);
+  color: var(--color-signal);
 }
 
 .todd-return-bar a:focus-visible {
-  outline: 2px solid var(--todd-ink);
+  outline: 2px solid var(--color-ink);
   outline-offset: -2px;
 }
 
@@ -72,31 +75,65 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom sleek hardwood-accent range slider */
-input[type='range'].timeline-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
+
+.trend-panel {
+  background: #1d1c19;
+  color: #f4f1ea;
+  color-scheme: dark;
+  --color-ink: #f4f1ea;
+  --color-paper: #1d1c19;
+  --color-surface: #302e29;
+  --color-line: #605b52;
+  --color-muted: #c7c1b6;
+  --color-brass: #d9ad65;
+  --color-ocean: #87b7cd;
+  --color-stone: #ded7c8;
+  --color-signal: #d5735e;
+}
+
+header p, article p, section p.leading-relaxed {
+  font-family: var(--font-display);
+}
+
+header p {
+  color: var(--color-muted);
+}
+
+.findings {
+  border-block: 1px solid var(--color-line);
+}
+
+.findings > div {
+  border: 0;
+  border-radius: 0;
+  padding: 1.25rem 1rem 1.25rem 0;
+}
+
+.findings > div > :first-child {
+  font: 700 11px/1.4 var(--font-sans);
+  letter-spacing: 0.1em;
+}
+
+.findings > div > :nth-child(2) {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 2.1vw, 1.75rem);
+  letter-spacing: -0.035em;
+}
+
+button, select { cursor: pointer; }
+header button { min-height: 44px; }
+header button:hover { background: var(--color-signal); color: var(--color-paper); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.timeline-slider {
+  accent-color: var(--color-signal);
   cursor: pointer;
+  min-height: 28px;
 }
-input[type='range'].timeline-slider::-webkit-slider-runnable-track {
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #3b82f6 0%, #f59e0b 55%, #ef4444 74%, #10b981 100%);
-  opacity: 0.85;
-}
-input[type='range'].timeline-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #f59e0b;
-  border: 3px solid #0e1116;
-  box-shadow: 0 0 0 2px #f59e0b, 0 4px 14px rgba(245, 158, 11, 0.5);
-  margin-top: -7px;
-  transition: transform 0.12s ease;
-}
-input[type='range'].timeline-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.16);
+
+@media (max-width: 640px) {
+  header button { padding-inline: 8px; }
+  .findings > div { padding: 14px 8px 14px 0; }
+  .findings > div:nth-child(n+3) { border-top: 1px solid var(--color-line); }
+  button, select { min-height: 40px; }
 }

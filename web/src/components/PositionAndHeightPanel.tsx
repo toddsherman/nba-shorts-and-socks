@@ -10,11 +10,11 @@ interface PositionAndHeightPanelProps {
 }
 
 const POS_COLORS: Record<PositionCode, string> = {
-  PG: '#38bdf8',
-  SG: '#34d399',
-  SF: '#fbbf24',
-  PF: '#fb923c',
-  C: '#f43f5e',
+  PG: '#567d93',
+  SG: '#8d887e',
+  SF: '#dfb975',
+  PF: '#daa884',
+  C: '#b64832',
 }
 
 const POS_NAMES: Record<PositionCode, string> = {
@@ -59,27 +59,27 @@ export const PositionAndHeightPanel: React.FC<PositionAndHeightPanelProps> = ({
   const maxBracketOut = Math.max(...heightAnalysis.map((b) => b.avg_outseam_in), isSocks ? 7 : 20)
 
   return (
-    <section className="rounded-2xl border border-slate-800/90 bg-[#131822] p-5 sm:p-6 space-y-5">
-      <div className="border-b border-slate-800 pb-4">
-        <div className={`flex items-center gap-2 text-xs font-mono-num uppercase tracking-widest ${isSocks ? 'text-cyan-400' : 'text-emerald-400'}`}>
+    <section className="rounded-lg border border-line/90 bg-paper p-5 sm:p-6 space-y-5">
+      <div className="border-b border-line pb-4">
+        <div className={`flex items-center gap-2 text-xs font-mono-num uppercase tracking-widest ${isSocks ? 'text-ocean' : 'text-stone'}`}>
           <BarChart3 className="h-4 w-4" />
           Full-League Positional &amp; Anthropometric Breakdown ({isSocks ? 'Sock Height' : 'Shorts Length'})
         </div>
-        <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-wide text-white">
+        <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
           {isSocks
             ? 'Sock Height by Position & Player Height Across 81 Seasons'
             : 'Shorts Length by Position & Player Height Across 81 Seasons'}
         </h2>
-        <p className="mt-1 max-w-3xl text-xs sm:text-sm text-slate-400">
+        <p className="mt-1 max-w-3xl text-xs sm:text-sm text-muted">
           {isSocks ? (
             <>
-              Joined to Basketball-Reference positions and official heights, every position (<span className="text-slate-200">PG → C</span>)
+              Joined to Basketball-Reference positions and official heights, every position (<span className="text-ink">PG → C</span>)
               rode the exact same 1970s tube-sock peak and 1990s–2000s ankle-sock drop, while taller players wear slightly taller socks above the ankle.
             </>
           ) : (
             <>
               With full-roster coverage joined to Basketball-Reference positions and official heights, we can separate
-              stylistic shifts by position (<span className="text-slate-200">PG → C</span>) from pure anatomical height scaling.
+              stylistic shifts by position (<span className="text-ink">PG → C</span>) from pure anatomical height scaling.
             </>
           )}
         </p>
@@ -87,9 +87,9 @@ export const PositionAndHeightPanel: React.FC<PositionAndHeightPanelProps> = ({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
         {/* Left: Multi-line Position Trends */}
-        <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-4 space-y-3">
+        <div className="rounded-lg border border-line bg-surface p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-lg font-bold tracking-wide text-white">
+            <h3 className="font-display text-lg font-bold tracking-tight text-ink">
               {isSocks ? 'Smoothed Sock Height by Position (1946–2027)' : 'Smoothed Outseam by Position (1946–2027)'}
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -104,8 +104,8 @@ export const PositionAndHeightPanel: React.FC<PositionAndHeightPanelProps> = ({
                     onClick={() => setActivePos((prev) => (prev === p.pos ? null : p.pos))}
                     className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono-num text-[11px] transition ${
                       isSel
-                        ? 'border-white/50 bg-slate-800 text-white'
-                        : 'border-slate-800 bg-[#141a26] text-slate-300 hover:border-slate-600'
+                        ? 'border-white/50 bg-line text-ink'
+                        : 'border-line bg-surface text-ink hover:border-stone'
                     }`}
                   >
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: POS_COLORS[p.pos] }} />
@@ -122,7 +122,7 @@ export const PositionAndHeightPanel: React.FC<PositionAndHeightPanelProps> = ({
               return (
                 <g key={tv}>
                   <line x1={pad.left} y1={y} x2={W - pad.right} y2={y} stroke="#1f2736" strokeWidth="1" />
-                  <text x={pad.left - 8} y={y + 3.5} textAnchor="end" className="fill-slate-400 text-[10px] font-mono-num">
+                  <text x={pad.left - 8} y={y + 3.5} textAnchor="end" className="fill-muted text-[10px] font-mono-num">
                     {fmt(tv)}
                   </text>
                 </g>
@@ -132,14 +132,14 @@ export const PositionAndHeightPanel: React.FC<PositionAndHeightPanelProps> = ({
               const x = xS(yr)
               return (
                 <g key={yr}>
-                  <line x1={x} y1={pad.top + innerH} x2={x} y2={pad.top + innerH + 5} stroke="#475569" strokeWidth="1" />
-                  <text x={x} y={pad.top + innerH + 18} textAnchor="middle" className="fill-slate-400 text-[10px] font-mono-num">
+                  <line x1={x} y1={pad.top + innerH} x2={x} y2={pad.top + innerH + 5} stroke="#8d887e" strokeWidth="1" />
+                  <text x={x} y={pad.top + innerH + 18} textAnchor="middle" className="fill-muted text-[10px] font-mono-num">
                     {yr}
                   </text>
                 </g>
               )
             })}
-            <line x1={pad.left} y1={pad.top + innerH} x2={W - pad.right} y2={pad.top + innerH} stroke="#334155" strokeWidth="1" />
+            <line x1={pad.left} y1={pad.top + innerH} x2={W - pad.right} y2={pad.top + innerH} stroke="#625d53" strokeWidth="1" />
 
             {positionAnalysis.positions.map((ps) => {
               const d = ps.trend_in
@@ -167,32 +167,32 @@ export const PositionAndHeightPanel: React.FC<PositionAndHeightPanelProps> = ({
                 key={p.pos}
                 onMouseEnter={() => setActivePos(p.pos)}
                 onMouseLeave={() => setActivePos(null)}
-                className="rounded-lg border border-slate-800/80 bg-[#141a26] p-2 cursor-default"
+                className="rounded-lg border border-line/80 bg-surface p-2 cursor-default"
               >
                 <div className="text-[11px] font-bold" style={{ color: POS_COLORS[p.pos] }}>
                   {p.pos}
                 </div>
-                <div className="text-[10px] text-slate-400 truncate">{POS_NAMES[p.pos].split(' ')[0]}</div>
-                <div className="mt-1 text-xs font-bold text-white">{fmtSigned(p.era_adjusted_diff_in)}</div>
-                <div className="text-[9.5px] text-slate-500">vs era · n={p.count.toLocaleString()}</div>
+                <div className="text-[10px] text-muted truncate">{POS_NAMES[p.pos].split(' ')[0]}</div>
+                <div className="mt-1 text-xs font-bold text-ink">{fmtSigned(p.era_adjusted_diff_in)}</div>
+                <div className="text-[9.5px] text-muted">vs era · n={p.count.toLocaleString()}</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Right: Height Bracket Scaling */}
-        <div className="rounded-xl border border-slate-800 bg-[#0f141d] p-4 flex flex-col justify-between space-y-3">
+        <div className="rounded-lg border border-line bg-surface p-4 flex flex-col justify-between space-y-3">
           <div>
-            <div className={`flex items-center gap-1.5 text-[11px] font-mono-num uppercase tracking-wider ${isSocks ? 'text-cyan-300' : 'text-amber-300'}`}>
+            <div className={`flex items-center gap-1.5 text-[11px] font-mono-num uppercase tracking-wider ${isSocks ? 'text-ocean' : 'text-brass'}`}>
               <Ruler className="h-3.5 w-3.5" />
               {isSocks ? 'Height vs. Sock Height Scaling' : 'Height vs. Shorts Scaling'}
             </div>
-            <h3 className="mt-0.5 font-display text-lg font-bold tracking-wide text-white">
+            <h3 className="mt-0.5 font-display text-lg font-bold tracking-tight text-ink">
               {isSocks
                 ? 'Big Men Wear Slightly Taller Socks, Consistent % of Shin'
                 : 'Taller Players Wear Longer Outseams, Similar % of Height'}
             </h3>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-muted">
               {isSocks
                 ? 'Era-detrended sock height above the ankle across player height brackets, paired with percentage of anatomical shin covered.'
                 : 'Era-detrended comparison across height brackets isolates how much of raw outseam variance comes purely from leg length.'}
@@ -203,28 +203,28 @@ export const PositionAndHeightPanel: React.FC<PositionAndHeightPanelProps> = ({
             {heightAnalysis.map((b) => {
               const barPct = Math.min(100, Math.max(12, (b.avg_outseam_in / maxBracketOut) * 100))
               return (
-                <div key={b.id} className="rounded-lg border border-slate-800/80 bg-[#141a26] p-2.5">
+                <div key={b.id} className="rounded-lg border border-line/80 bg-surface p-2.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-mono-num font-bold text-white">{b.label}</span>
-                    <span className="font-mono-num text-[11px] text-slate-400">
+                    <span className="font-mono-num font-bold text-ink">{b.label}</span>
+                    <span className="font-mono-num text-[11px] text-muted">
                       n={b.count.toLocaleString()} ·{' '}
-                      <span className="text-sky-300">
+                      <span className="text-ocean">
                         {b.avg_pct_height.toFixed(1)}% {isSocks ? 'shin' : 'H'}
                       </span>
                     </span>
                   </div>
                   <div className="mt-1.5 flex items-center gap-2.5">
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-800/90">
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-line/90">
                       <div
                         className={`h-full rounded-full bg-gradient-to-r ${
-                          isSocks ? 'from-cyan-500/80 to-cyan-300' : 'from-amber-500/80 to-amber-300'
+                          isSocks ? 'from-ocean/80 to-ocean' : 'from-brass/80 to-brass'
                         }`}
                         style={{ width: `${barPct}%` }}
                       />
                     </div>
                     <div className="w-28 text-right font-mono-num text-[11px]">
-                      <span className={`font-bold ${isSocks ? 'text-cyan-300' : 'text-amber-300'}`}>{fmt(b.avg_outseam_in)}</span>{' '}
-                      <span className={b.era_adjusted_diff_in >= 0 ? 'text-emerald-300' : 'text-rose-300'}>
+                      <span className={`font-bold ${isSocks ? 'text-ocean' : 'text-brass'}`}>{fmt(b.avg_outseam_in)}</span>{' '}
+                      <span className={b.era_adjusted_diff_in >= 0 ? 'text-stone' : 'text-signal'}>
                         ({fmtSigned(b.era_adjusted_diff_in)})
                       </span>
                     </div>
