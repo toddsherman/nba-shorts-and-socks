@@ -17,3 +17,4 @@
 - **R15**: Publish the web explorer to `https://www.todd.sh/shortsandsocks`, excluding all unlicensed/editorial photographs while keeping all 3,698 shorts and 2,428 socks measurements and verified Public Domain / Creative Commons photos.
 - **R16**: Prepare a detailed methodology writeup covering how the analysis was done, every model/lab used, and explicitly noting that **Gemini Neon** orchestrated the local models, and publish all clean project code to GitHub.
 - **R17** — Name the project NBA Shorts & Socks, follow the todd.sh project style guide and use a new thumbnail for the homepage and social previews.
+– **R18** — Bring more of the GitHub narrative into the live explorer. Open both narratives with “I'm not even a basketball fan, but I do like analyzing trends.” and omit the discarded basketball knowledge anecdote from both.

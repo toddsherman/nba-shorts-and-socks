@@ -364,8 +364,13 @@ export default function App() {
               NBA Shorts &amp; Socks
             </h1>
             <p className="mt-5 max-w-[65ch] text-lg sm:text-xl leading-relaxed">
-              When NBA shorts got longer, did socks get shorter? I used local AI models to measure
-              both in player photos from 81 seasons, from 1946–47 through 2026–27.
+              I'm not even a basketball fan, but I do like analyzing trends.
+            </p>
+            <p className="mt-3 max-w-[65ch] text-lg sm:text-xl leading-relaxed">
+              In the ’70s, NBA players wore tiny shorts and striped socks that came almost
+              to the knee. By the early 2000s, the shorts were down to the knee and the socks
+              had all but disappeared into the shoes. I wanted to put a number on that change,
+              so I measured both in photos spanning 81 seasons.
             </p>
           </div>
 
@@ -820,6 +825,27 @@ export default function App() {
             </div>
             <span className="font-mono-num">Tip: ← / → arrow keys or Space to play</span>
           </div>
+        </section>
+
+        <section className="story">
+          <h2>Where did those eight inches go?</h2>
+          <p>
+            Follow the shorts line from 1974–75 to 2004–05. The distance from waistband
+            to hem goes from 10.7 inches to 18.5 inches. Socks lost nearly seven
+            inches from their peak in the late ’70s to their low in the late ’90s.
+            Then both trends turned around.
+          </p>
+          <p>
+            I added the two smoothed measurements together for each season from 1965–66
+            onward. The total averaged <strong>21.7 inches</strong>, with a standard deviation
+            of just 1.1 inches. I started calling it the “conservation of leg fabric.”
+          </p>
+          <p>
+            Were the guys wearing shorter shorts also pulling their socks up higher?
+            I went back to the photos where I could measure both. Comparing players
+            in the same season, the correlation was almost zero (<strong>r = −0.03</strong>).
+            The pattern only stood out when I compared one era with another.
+          </p>
         </section>
 
         {/* ================= INTERACTIVE TIMELINE EXPLORER ================= */}
@@ -1310,6 +1336,29 @@ export default function App() {
               )}
             </div>
           </div>
+        </section>
+
+        <section className="story">
+          <h2>How do you get inches out of a photo?</h2>
+          <p>
+            I used each player’s listed height as a ruler. When I gathered those heights
+            for 5,480 players, I ran into a wrinkle. Until 2019–20, teams often measured players in their shoes.
+            Then the league switched to bare feet.
+          </p>
+          <p>
+            A player driving to the basket looks shorter than he does standing
+            at the foul line. And a thigh pointed toward the camera makes the shorts look
+            shorter, too. I used Gemini Neon to coordinate six vision models on my Mac Studio.
+            They traced the clothing and estimated the angle of each leg in 3D so I could
+            correct for the pose.
+          </p>
+          <p>
+            That gave me a way to check the results. If I measured the same player in the
+            same season in several different poses, how close did the estimates come?
+            I tried it with 462 photos. After I refined the pose estimates, the spread in
+            shorts measurements for the same player narrowed from 1.79 to 1.62 inches
+            on average, measured by standard deviation.
+          </p>
         </section>
 
         {/* ================= POSITION & HEIGHT ANALYTICS ================= */}

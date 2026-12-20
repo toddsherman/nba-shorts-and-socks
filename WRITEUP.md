@@ -6,9 +6,7 @@
 
 ## 1. The Spark
 
-I'm not even a basketball fan.
-
-I couldn't tell you who won the Eastern Conference last year, and I definitely can't break down a pick-and-roll. But one day a random question popped into my head: **how much did NBA shorts actually change over time—and did sock height move in the opposite direction?**
+I'm not even a basketball fan, but I do like analyzing trends.
 
 Everybody carries a rough mental montage of NBA fashion: tiny shorts and knee-high striped tube socks in the 1970s, knee-grazing baggy shorts and disappearing ankle socks in the early 2000s, and then a quieter trim-back in the modern era. What surprised me was that nobody had actually *measured* it across every season of NBA history—turning archival photography into calibrated, pose-invariant inches from the inaugural 1946–47 BAA/NBA season right up through 2026–27.
 
