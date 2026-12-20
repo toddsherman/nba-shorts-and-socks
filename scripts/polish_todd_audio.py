@@ -44,12 +44,17 @@ TARGET_SR = 48000
 SENTENCES = [
     # Beat 1: s1_hook
     {
-        "id": "1a", "beat": "s1_hook", "pause_after": 0.24, "temp": 0.60, "seed": 411,
+        "id": "1a", "beat": "s1_hook", "pause_after": 0.22, "temp": 0.64, "seed": 411,
         "text": "Check this out. I was curious about how the length of NBA shorts and socks changed over the years.",
         "tail_buf": " Thanks for watching.",
     },
     {
-        "id": "1b", "beat": "s1_hook", "pause_after": 0.34, "temp": 0.66, "seed": 419,
+        "id": "1b", "beat": "s1_hook", "pause_after": 0.20, "temp": 0.64, "seed": 4378,
+        "text": "And since the players' heights are published, I thought I could plot trends over time.",
+        "tail_buf": " Thanks for watching.",
+    },
+    {
+        "id": "1c", "beat": "s1_hook", "pause_after": 0.34, "temp": 0.66, "seed": 419,
         "text": "So I pulled eighty-one seasons of NBA history.",
         "tail_buf": " Thanks for watching.",
     },
@@ -82,8 +87,8 @@ SENTENCES = [
         "tail_buf": " Thanks for watching.",
     },
     {
-        "id": "4b", "beat": "s4_flip", "pause_after": 0.32, "temp": 0.56, "seed": 491,
-        "text": "Shorts ballooned nearly eight inches past the knee by two thousand four, while socks retreated to the ankle.",
+        "id": "4b", "beat": "s4_flip", "pause_after": 0.30, "temp": 0.56, "seed": 4101,
+        "text": "Shorts dramatically lengthened, and in some outliers players wore shorts at nearly eight inches past the knee by two thousand four, while socks retreated to the ankle.",
         "tail_buf": " Thanks for watching.",
     },
     {
@@ -104,8 +109,8 @@ SENTENCES = [
         "tail_buf": " Thanks for watching.",
     },
     {
-        "id": "6b", "beat": "s6_fabric", "pause_after": 0.44, "temp": 0.62, "seed": 839,
-        "text": "It's wild how stable it is.",
+        "id": "6b", "beat": "s6_fabric", "pause_after": 0.42, "temp": 0.56, "seed": 4101,
+        "text": "It's interesting how stable it is.",
         "tail_buf": " Thanks for watching.",
     },
     # Beat 7: s7_outro
