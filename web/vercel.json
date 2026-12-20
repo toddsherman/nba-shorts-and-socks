@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    { "source": "/shortsandsocks", "destination": "/index.html" },
+    { "source": "/shortsandsocks/", "destination": "/index.html" },
+    { "source": "/shortsandsocks/:path*", "destination": "/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
+    },
+    {
+      "source": "/shortsandsocks/data/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Python / Node / macOS
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+web/node_modules/
+web/dist/
+.vercel/
+web/.vercel/
+
+# Compiled binaries
+bin/pose3d
+
+# Raw downloaded photography & local CV/SQLite caches at repo root (never commit copyrighted images or huge local caches; keep web/public/data/ licensed JSONs!)
+/data/
+
+# Large rendered video/audio exports & local voice-cloning reference samples
+/exports/
