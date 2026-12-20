@@ -7,6 +7,8 @@ web/node_modules/
 web/dist/
 .vercel/
 web/.vercel/
+.env.local
+web/.env.local
 
 # Compiled binaries
 bin/pose3d
