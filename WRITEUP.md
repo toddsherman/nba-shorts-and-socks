@@ -8,17 +8,17 @@
 
 I'm not even a basketball fan, but I do like analyzing trends.
 
-Everybody carries a rough mental montage of NBA fashion: tiny shorts and knee-high striped tube socks in the 1970s, knee-grazing baggy shorts and disappearing ankle socks in the early 2000s, and then a quieter trim-back in the modern era. What surprised me was that nobody had actually *measured* it across every season of NBA history—turning archival photography into calibrated, pose-invariant inches from the inaugural 1946–47 BAA/NBA season right up through 2026–27.
+Everybody carries a rough mental montage of NBA fashion: tiny shorts and knee-high striped tube socks in the 1970s, knee-grazing baggy shorts and disappearing ankle socks in the early 2000s, and then a quieter trim-back in the modern era. What surprised me was that nobody had actually *measured* it across every season of NBA history, turning archival photography into calibrated, pose-invariant inches from the inaugural 1946–47 BAA/NBA season right up through 2026–27.
 
 Once the question had its hooks in me, it turned into a much more interesting engineering challenge: **could I measure thousands of NBA uniforms in 3D, entirely locally on a Mac Studio, without paying a single API inference fee for vision or audio?**
 
-The answer was yes—resulting in **3,698 verified 3D shorts measurements** and **2,428 strictly-clean 3D sock height measurements** across all **81 NBA seasons**, an interactive 60 FPS web app, and a 1-minute vertical video narrated in my own locally-cloned voice.
+The answer was yes. The result is **3,698 verified 3D shorts measurements** and **2,428 strictly-clean 3D sock height measurements** across all **81 NBA seasons**, an interactive 60 FPS web app, and a 1-minute vertical video narrated in my own locally-cloned voice.
 
 ---
 
 ## 2. Orchestrating a Local AI Stack with Gemini Neon
 
-One of the defining parts of this project wasn't just which models I ran—it was **how they were orchestrated**.
+One of the defining parts of this project wasn't just which models I ran; it was **how they were orchestrated**.
 
 I used **Gemini Neon** as the engineering orchestrator for the entire end-to-end build. Rather than treating a frontier coding agent as an autocomplete box, I paired Gemini Neon with a local catalog of open-weight models sitting on my Mac Studio so it could design, benchmark, debug, and run a multi-model pipeline autonomously:
 
@@ -34,7 +34,7 @@ Having a strong orchestrator driving specialized local open models turned a week
 
 ## 3. Building the 81-Season NBA Census
 
-Before measuring a single hem, I needed an authoritative ground-truth ruler. Photographs don't carry scale bars—but every NBA player has an official listed height.
+Before measuring a single hem, I needed an authoritative ground-truth ruler. Photographs don't carry scale bars, but every NBA player has an official listed height.
 
 Using [`scripts/build_full_nba_census.py`](scripts/build_full_nba_census.py), I assembled a complete census of every player who ever stepped on an NBA or BAA court from **1946–47 through 2026–27**:
 
@@ -48,7 +48,7 @@ One important nuance in NBA height data: before the 2019–20 season, NBA teams 
 
 ### Harvesting & Forensic Audits (Zero Era-Based Clipping)
 
-To get genuine league-wide coverage—not just a cherry-picked gallery of 20 Hall of Famers—I ran **9 harvesting waves** combining sequential indexing of Wikimedia Commons NBA categories (24,208 valid Creative Commons/Public Domain files yielding 6,684 exact-date local candidates) with per-player-year Flickr and public archival/card photography, collecting **32,742** candidate images covering **69.0%** of all NBA player-seasons ever played.
+To get genuine league-wide coverage (not just a cherry-picked gallery of 20 Hall of Famers), I ran **9 harvesting waves** combining sequential indexing of Wikimedia Commons NBA categories (24,208 valid Creative Commons/Public Domain files yielding 6,684 exact-date local candidates) with per-player-year Flickr and public archival/card photography, collecting **32,742** candidate images covering **69.0%** of all NBA player-seasons ever played.
 
 Garbage-in would wreck an 81-year historical trend, especially if a 1990s retro tribute photo got misfiled into the 1970s or a college shot snuck into a rookie season. Every candidate passed strict **pure-metadata forensic audits** with **zero era-based statistical clipping** (no throwing away long shorts in the 1970s or short shorts in the 2000s just because they looked unusual):
 
@@ -61,7 +61,7 @@ Garbage-in would wreck an 81-year historical trend, especially if a 1990s retro 
 
 ## 4. The Local Model Stack
 
-Every single image, pose, pixel mask, semantic audit, and voiceover frame was processed **locally on Apple Silicon** (a Mac Studio running MLX, PyTorch MPS, Apple Neural Engine, and ONNX Runtime). Rather than asking one giant VLM to guess inches from pixels—which is notoriously noisy—each model did the one job it excels at.
+Every single image, pose, pixel mask, semantic audit, and voiceover frame was processed **locally on Apple Silicon** (a Mac Studio running MLX, PyTorch MPS, Apple Neural Engine, and ONNX Runtime). Rather than asking one giant VLM to guess inches from pixels (which is notoriously noisy), each model did the one job it excels at.
 
 | Stage / Role | Lab / Makers | Model | Runtime & Speed | Job in the Pipeline |
 | :--- | :--- | :--- | :--- | :--- |
@@ -86,7 +86,7 @@ Every single image, pose, pixel mask, semantic audit, and voiceover frame was pr
 
 The single most satisfying engineering moment of the project happened when upgrading our pose backbone from Apple Vision 3D alone to a multi-model 3D ensemble (`ViTPose+ Huge` + `RTMW3D-X` + `Apple Vision 3D`).
 
-Early numbers from `RTMW3D-X` via `rtmlib` looked suspiciously noisy on foreshortened thighs. Instead of accepting the output at face value, Gemini Neon inspected the ONNX graph and `rtmlib`'s `SimCC` decoder—and found **two distinct coordinate bugs**:
+Early numbers from `RTMW3D-X` via `rtmlib` looked suspiciously noisy on foreshortened thighs. Instead of accepting the output at face value, Gemini Neon inspected the ONNX graph and `rtmlib`'s `SimCC` decoder, uncovering **two distinct coordinate bugs**:
 
 1. **The `144` vs. `192` `SimCC-Z` center bug**: `RTMW3D-X` takes a `288 × 384` input `(W, H)` and outputs `simcc_z` with **576** depth bins (`split_ratio = 2`, so decoded coordinates span `0..288` with root center at **`144`**). Upstream `rtmlib` divided by `model_input_size[-1] / 2 = 192` (half the image *height*) instead of `144`, systematically shifting and mis-scaling every single depth value. Fixing the root-relative metric depth decode to:
 
@@ -99,7 +99,7 @@ To prove the fix wasn't wishful thinking, we built a **scale-free rigid-body Lef
 
 The difference was night and day:
 
-- **Femur foreshortening**: Fixed `RTMW3D-X` hit **`r = +0.464`** (`slope = 1.15`), improving Left/Right rigid-body error by **`+11.3%`**—compared to Apple Vision 3D alone at `r = +0.293` (`-68.1%`).
+- **Femur foreshortening**: Fixed `RTMW3D-X` hit **`r = +0.464`** (`slope = 1.15`), improving Left/Right rigid-body error by **`+11.3%`**, compared to Apple Vision 3D alone at `r = +0.293` (`-68.1%`).
 - **Tibia foreshortening**: Fixed `RTMW3D-X` hit **`r = +0.274`**, **3.1× higher** than Apple Vision 3D's `r = +0.088`.
 
 For **shorts**, pairing Apple Vision 3D and sign-aligned `RTMW3D-X` in a 50/50 3D ensemble (with `60% ViTPose+ Huge + 40% RTMW3D-X` 2D consensus joints) outperformed either model solo on paired multi-pose variance (`1.53"` vs. `1.59"` on paired groups). For **socks**, `RTMW3D-X` metric 3D tibia pitch + 2D consensus joints achieved **100.0% 3D tibia lock** across every single passed observation and rescued **+308** verified sock photos that Apple Vision had previously dropped due to occluded legs.
@@ -108,7 +108,7 @@ For **shorts**, pairing Apple Vision 3D and sign-aligned `RTMW3D-X` in a 50/50 3
 
 ## 6. 3D Pose-Invariant Measurement Math & Precision
 
-Basketball players don't stand at attention like mannequins—they crouch on defense, sprint in transition, lean into fadeaways, and hang sideways in mid-air. Measuring flat 2D bounding boxes would wildly distort both shorts and socks.
+Basketball players don't stand at attention like mannequins. They crouch on defense, sprint in transition, lean into fadeaways, and hang sideways in mid-air. Measuring flat 2D bounding boxes would wildly distort both shorts and socks.
 
 ### Measuring Shorts: Outseam Length in 3D Camera Space
 
@@ -140,7 +140,7 @@ Measuring visible sock *above the shoe collar* creates a subtle historical trap:
 
 On the zoomed lower-body crop (waist to feet) of all 3,698 photos:
 
-1. **Zero-tolerance compression tights & calf-sleeve filtering**: Modern NBA players love full-length compression tights—reaching **48.5%** of all players in the 2020s! When black socks blend seamlessly into black tights (or white into white), any naive mask detector reads the knee as a sock cuff. Batched `Qwen 4` audits every lower-body crop to classify cuff visibility, genuine bare-shin no-show socks (preventing survivorship bias against low 1990s–2000s socks), full-length tights, calf sleeves, and classic athletic stripes. Any same-color blended tights (`tights_hide_cuff` / `blended_with_tights`) are **rejected unconditionally** from the sock height curve (while keeping clearly contrasting socks worn over tights, and tracking unbiased league-wide `tights_pct` from the full `Qwen 4` audit). We also visually and statistically audited shorts measurements among tights wearers, confirming zero compression-pants bleed into shorts (`2010–2026` within-season Tights vs. Bare shorts difference = `-0.18"` to `-0.20"`).
+1. **Zero-tolerance compression tights & calf-sleeve filtering**: Modern NBA players love full-length compression tights, reaching **48.5%** of all players in the 2020s! When black socks blend seamlessly into black tights (or white into white), any naive mask detector reads the knee as a sock cuff. Batched `Qwen 4` audits every lower-body crop to classify cuff visibility, genuine bare-shin no-show socks (preventing survivorship bias against low 1990s–2000s socks), full-length tights, calf sleeves, and classic athletic stripes. Any same-color blended tights (`tights_hide_cuff` / `blended_with_tights`) are **rejected unconditionally** from the sock height curve (while keeping clearly contrasting socks worn over tights, and tracking unbiased league-wide `tights_pct` from the full `Qwen 4` audit). We also visually and statistically audited shorts measurements among tights wearers, confirming zero compression-pants bleed into shorts (`2010–2026` within-season Tights vs. Bare shorts difference = `-0.18"` to `-0.20"`).
 2. **Voronoi two-leg shin assignment & ankle-anchored components**: `SAM 3.1` segments `"sock"` and `"shoe"` masks with relative confidence gating (`sc >= max(0.28, 0.58 × top_score)`), a collapsed-profile-leg guard, **Voronoi partitioning** of pixels to the nearest tibia segment, and ankle-anchored 8-connected component filtering that discards knee pads, crossed-leg bleed, and masks climbing past the knee.
 3. **Dual-estimator 3D tibia blend**: A rigid tibia-ratio estimate (`pct_shin × 0.246 × barefoot_height`) naturally cancels both 3D tibia pitch and local leg perspective zoom! Blending it 50/50 with direct 3D tibia-pitch-corrected height (`cuff_t / (px_per_inch × cos(tibia_pitch_3d))`) whenever both agree within `4.5"` produced our tightest estimator.
 
@@ -183,16 +183,16 @@ All trend curves use a light Gaussian smoother (`σ = 1.5` seasons) over raw per
 
 ### Finding 1: The Inverse Mirror (`r = -0.93`)
 
-In the very earliest post-war decades (`1946–1964`), both shorts (`~11"`) and socks (`~6"`) were relatively short. Then in the mid-1960s, the tube-sock boom took off—and for the next **60+ years (`1965–2026`)**, NBA shorts and NBA socks locked into a near-exact inverse mirror:
+In the very earliest post-war decades (`1946–1964`), both shorts (`~11"`) and socks (`~6"`) were relatively short. Then in the mid-1960s, the tube-sock boom took off, and for the next **60+ years (`1965–2026`)**, NBA shorts and NBA socks locked into a near-exact inverse mirror:
 
 - **Smoothed correlation (`1965–2026`)**: **`r = -0.93`** (`-0.934`, **`R² = 87.3%`**, `p = 1.5 × 10⁻²⁸`)
 - **Raw unsmoothed season means (`1965–2026`)**: **`r = -0.90`** (`-0.902`, `R² = 81.4%`, `p = 1.3 × 10⁻²³`)
 - **All 81 seasons (`1946–2026` raw)**: `r = -0.73` (`-0.730`)
 
-Wait—any statistician looking at two smooth time series immediately asks: *could this just be a spurious trend correlation?* We tested two tough stress tests, and the inverse relationship survived both:
+Wait, any statistician looking at two smooth time series immediately asks: *could this just be a spurious trend correlation?* We tested two tough stress tests, and the inverse relationship survived both:
 
 1. **5-year differencing (`1965–2026`)**: Comparing 5-year *changes* in shorts against 5-year *changes* in socks still yields **`r = -0.51`** (`p < 0.0001` overlapping; **`r = -0.60`, `p = 0.037`** across 12 strictly non-overlapping 5-year windows).
-2. **Post-2005 modern reversal**: After shorts peaked in `2004–05` and began shrinking again, socks didn't stay flat—they reversed upward in lockstep (**`r = -0.70`** smoothed, **`r = -0.57`** raw, `p = 0.0055`).
+2. **Post-2005 modern reversal**: After shorts peaked in `2004–05` and began shrinking again, socks didn't stay flat; they reversed upward in lockstep (**`r = -0.70`** smoothed, **`r = -0.57`** raw, `p = 0.0055`).
 
 ### Finding 2: Conservation of Leg Fabric (`21.7" ± 1.12"`)
 
@@ -210,7 +210,7 @@ That settles it: **the conservation of leg fabric is a generational silhouette w
 
 Do centers wear longer shorts than point guards? In raw inches, yes: era-adjusted, `7'0"+` players wear shorts **`+0.95"`** longer than league average while players `< 6'2"` wear shorts **`-1.09"`** shorter (a `2.04"` spread), and Centers (`+0.70"`) sit `1.39"` longer than Point Guards (`-0.69"`).
 
-Yet express those exact same measurements as a **percentage of player height**, and the spread vanishes: `< 6'2"` players average **`20.4%`** of their height, and `7'0"+` players average **`20.2%`**. Uniform outseam scales almost purely with human leg geometry—in fact, Point Guards wear slightly *longer* shorts proportionally (`21.1%` vs. Centers at `19.9%`).
+Yet express those exact same measurements as a **percentage of player height**, and the spread vanishes: `< 6'2"` players average **`20.4%`** of their height, and `7'0"+` players average **`20.2%`**. Uniform outseam scales almost purely with human leg geometry; in fact, Point Guards wear slightly *longer* shorts proportionally (`21.1%` vs. Centers at `19.9%`).
 
 ---
 
@@ -228,12 +228,12 @@ Built in React 19, TypeScript, Tailwind CSS, and Vite (`web/`), engineered to ke
 
 ### 1-Minute Vertical Short & Local Audio Review Studio
 
-I also wanted to share the story as a punchy ~1-minute `9:16` vertical video (`exports/nba_shorts_vs_socks_vertical_short.mp4`, `1080×1920` @ 60 FPS) narrated in **my own locally-cloned voice**—without using any cloud voice-cloning service:
+I also wanted to share the story as a punchy ~1-minute `9:16` vertical video (`exports/nba_shorts_vs_socks_vertical_short.mp4`, `1080×1920` @ 60 FPS) narrated in **my own locally-cloned voice**, without using any cloud voice-cloning service:
 
 - **Voice cloning + round-trip ASR**: Using **Alibaba's `Qwen3-TTS-12Hz-1.7B-Base`** (Apache 2.0 on MLX) conditioned on clean solo clips from a YouTube interview of mine, paired with **NVIDIA's `parakeet-tdt-0.6b-v3`** for automatic round-trip speech-to-text verification so any stumbled word triggered an automatic retry.
-- **Guaranteed falling down-tone closer**: Cloned TTS voices notoriously love ending final sentences on an awkward upward lilt. By pairing a falling-cadence reference clip with a 2-sentence declarative prompt sliced cleanly in the `120 ms` inter-sentence valley—and scoring every take with a harmonic-safe autocorrelation F0 pitch tracker—the final line (*"81 years of NBA style, measured season by season."*) landed on an unmistakable declarative drop.
+- **Guaranteed falling down-tone closer**: Cloned TTS voices notoriously love ending final sentences on an awkward upward lilt. By pairing a falling-cadence reference clip with a 2-sentence declarative prompt sliced cleanly in the `120 ms` inter-sentence valley, and scoring every take with a harmonic-safe autocorrelation F0 pitch tracker, the final line (*"81 years of NBA style, measured season by season."*) landed on an unmistakable declarative drop.
 - **Local Audio Review & Take Studio** ([`scripts/audio_review_studio.py`](scripts/audio_review_studio.py)): Rather than re-rendering 60 FPS video every time a single pause or word sounded off, Gemini Neon built a zero-dependency local web app (`http://127.0.0.1:5179/`) splitting the narration into 12 cached per-sentence WAVs with waveform scrubbing, per-sentence comments, live pause-after & pitch-preserving tempo sliders, and on-demand 3-take local regeneration in ~6–9 seconds per line.
-- **Programmatic 60 FPS motion graphics** ([`scripts/render_vertical_short.py`](scripts/render_vertical_short.py)): Every frame—rapid full-screen CC/PD legend flips with glowing `SAM 3.1` masks, a frame-synced 6-lab AI model spotlight, the 81-season silhouette + scatter scrub, and the leg-fabric conservation proof—is rendered deterministically in Python + `ffmpeg` directly from exact beat timestamps.
+- **Programmatic 60 FPS motion graphics** ([`scripts/render_vertical_short.py`](scripts/render_vertical_short.py)): Every frame (rapid full-screen CC/PD legend flips with glowing `SAM 3.1` masks, a frame-synced 6-lab AI model spotlight, the 81-season silhouette + scatter scrub, and the leg-fabric conservation proof) is rendered deterministically in Python + `ffmpeg` directly from exact beat timestamps.
 
 ---
 
