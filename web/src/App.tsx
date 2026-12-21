@@ -32,6 +32,8 @@ import { formatLicenseBadge, getPhotoSrc, sourcePlatformName } from './utils/lic
 const GITHUB_REPO_URL = 'https://github.com/toddsherman/nba-shorts-and-socks'
 const GITHUB_WRITEUP_URL = 'https://github.com/toddsherman/nba-shorts-and-socks/blob/main/WRITEUP.md'
 const DATA_BASE = `${import.meta.env.BASE_URL}data`
+const VIDEO_URL = `${import.meta.env.BASE_URL}media/nba_shorts_vs_socks_landscape.mp4`
+const VIDEO_POSTER_URL = `${import.meta.env.BASE_URL}media/video-poster.webp`
 
 type GalleryTab = 'all' | 'has_sock' | 'grouped' | 'standing_upright' | 'dribbling_crouching' | 'jumping_shooting' | 'multi'
 type CohortSort = 'mp' | 'longest' | 'shortest' | 'tallest_sock' | 'shortest_sock' | 'tallest'
@@ -193,7 +195,13 @@ export default function App() {
   useEffect(() => {
     if (!dataset) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement ||
+        e.target instanceof HTMLVideoElement
+      ) {
+        return
+      }
       if (e.key === 'ArrowRight') {
         setIsPlaying(false)
         setSelectedIdx((i) => Math.min(dataset.seasons.length - 1, i + 1))
@@ -432,6 +440,27 @@ export default function App() {
             </div>
           </div>
         </header>
+
+        {/* ================= TOP 16:9 LANDSCAPE SUMMARY VIDEO ================= */}
+        <section aria-label="Video summary">
+          <figure className="overflow-hidden rounded-lg border border-line bg-paper">
+            <div className="aspect-video w-full bg-[#0b0f18]">
+              <video
+                src={VIDEO_URL}
+                poster={VIDEO_POSTER_URL}
+                controls
+                playsInline
+                preload="metadata"
+                onPlay={() => setIsPlaying(false)}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface px-4 py-2.5 font-mono-num text-[11px] text-muted">
+              <span>1:05 visual summary · 81 seasons of NBA shorts &amp; socks</span>
+              <span>1080p 60fps · narrated with local Qwen3-TTS</span>
+            </figcaption>
+          </figure>
+        </section>
 
         {/* ================= KEY FINDINGS KPI STRIP ================= */}
         {studyMode === 'socks' && sock_summary ? (
